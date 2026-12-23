@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StateBadge from '../components/StateBadge.astro';
+import institutional from '../data/institutional.json';
+import { META_COPY } from '../data/copy';
+import type { Locale } from '../data/routes';
+
+export interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const meta = META_COPY[lang].heritage;
+---
+
+<BaseLayout lang={lang} pageKey="heritage" title={meta.title} description={meta.description}>
+  <section class="border-b border-ypni-silver-light bg-ypni-ivory py-14">
+    <div class="mx-auto max-w-[1160px] px-5">
+      <div class="mb-3">
+        <StateBadge state="HERITAGE" label={lang === 'id' ? 'IDENTITAS HISTORIS TERPISAH' : 'DISTINCT HISTORICAL HERITAGE'} />
+      </div>
+      <h1 class="mb-4 font-display text-3xl font-bold text-ypni-navy sm:text-5xl">
+        {lang === 'id'
+          ? 'Jejak Warisan Pendidikan: BIMBEL ANUGRAH'
+          : 'Educational Heritage & Lessons Learned: BIMBEL ANUGRAH'}
+      </h1>
+      <p class="max-w-[70ch] text-base leading-relaxed text-ypni-ink">
+        {lang === 'id'
+          ? 'Catatan provenance sejarah pendidikan dan pemisahan hukum yang jelas antara inisiatif historis BIMBEL ANUGRAH dan badan hukum YPNI.'
+          : 'Historical educational provenance and clear legal separation between the historical initiative BIMBEL ANUGRAH and the foundation YPNI.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="mx-auto max-w-[1160px] space-y-6 px-5">
+      <article class="max-w-[78ch] space-y-4 rounded-2xl border border-ypni-silver-light bg-white p-7 shadow-xs">
+        {lang === 'id' ? (
+          <>
+            <p class="text-sm leading-relaxed text-ypni-ink sm:text-base">
+              <strong>BIMBEL ANUGRAH</strong> merupakan identitas pendidikan historis yang terpisah dari badan hukum <strong>{institutional.legalName}</strong> ({institutional.shortName}). Pengalaman pengelolaan, memori komunitas, kepedulian terhadap tumbuh kembang anak, serta pembelajaran institusional dari perjalanan BIMBEL ANUGRAH menjadi salah satu sumber inspirasi dan pembelajaran bagi perancangan arsitektur pendidikan YPNI.
+            </p>
+            <p class="text-sm leading-relaxed text-ypni-ink sm:text-base">
+              YPNI berdiri secara hukum sebagai badan hukum baru pada <strong>29 September 2026</strong> (disahkan 02 Oktober 2026). Hubungan warisan pendidikan ini <strong>tidak berarti</strong> bahwa BIMBEL ANUGRAH berubah nama menjadi YPNI/Nugraha, maupun menciptakan suksesi badan hukum, pengalihan aset/kewajiban otomatis, atau hak kewenangan keluarga secara turun-temurun di dalam yayasan.
+            </p>
+          </>
+        ) : (
+          <>
+            <p class="text-sm leading-relaxed text-ypni-ink sm:text-base">
+              <strong>BIMBEL ANUGRAH</strong> is a distinct historical educational initiative separate from the legal entity <strong>{institutional.legalName}</strong> ({institutional.shortName}). Practical experience, community memory, attention to child growth, and institutional lessons learned from BIMBEL ANUGRAH serve as a valued source of heritage insight in shaping YPNI's educational design.
+            </p>
+            <p class="text-sm leading-relaxed text-ypni-ink sm:text-base">
+              YPNI was separately established as a new legal foundation on <strong>29 September 2026</strong> (approved 02 October 2026). This heritage continuity in learning and values <strong>does not mean</strong> that BIMBEL ANUGRAH changed its legal name to YPNI or Nugraha, nor does it establish legal predecessor–successor continuity, automatic transfer of assets or rights, or hereditary governance authority.
+            </p>
+          </>
+        )}
+      </article>
+
+      <aside class="max-w-[78ch] rounded-2xl border border-ypni-silver-light bg-ypni-ivory p-6 text-xs leading-relaxed text-ypni-slate">
+        {lang === 'id'
+          ? 'Kontrol Provenance (YPNI-DEC-2026-021 / RHC05-03-01–10): Seluruh kontribusi pelaku sejarah dan pendidik di masa lalu dicatat sebagai penghargaan historis sesuai bukti yang tersedia, dan tidak menciptakan jabatan atau hak suara otomatis di dalam organ YPNI.'
+          : 'Provenance Control (YPNI-DEC-2026-021 / RHC05-03-01–10): Historical contributions by educators and community members are honored in accordance with available evidence and do not confer automatic office or governance rights within YPNI.'}
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

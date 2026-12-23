@@ -1,0 +1,140 @@
+---
+import { ROUTES, getRoutePair, type Locale, type PageKey } from '../data/routes';
+
+export interface Props {
+  lang: Locale;
+  pageKey: PageKey;
+}
+
+const { lang, pageKey } = Astro.props;
+const navRoutes = ROUTES.filter((r) => r.inHeader);
+const mirror = getRoutePair(pageKey);
+const homeUrl = lang === 'id' ? '/' : '/en/';
+---
+
+<header class="sticky top-0 z-40 border-b border-ypni-silver-light bg-ypni-white/95 backdrop-blur">
+  <div class="mx-auto flex max-w-[1160px] items-center justify-between gap-4 px-5 py-3">
+    <!-- Enforces clear space >= 0.35 * Hs via padding around official Colorway B light-substrate logo -->
+    <a
+      href={homeUrl}
+      class="inline-flex items-center gap-2.5 rounded-lg p-2 transition hover:bg-ypni-ivory"
+      aria-label="Nugraha — Yayasan Pendidikan Nugraha Indonesia"
+    >
+      <img
+        src="/assets/logos/2-ypni-wordmark-horizontal.png"
+        alt="Logo Nugraha"
+        width="168"
+        height="41"
+        class="hidden h-10 w-auto sm:block"
+      />
+      <span class="inline-flex items-center gap-2 sm:hidden">
+        <img
+          src="/assets/logos/1-ypni-logo-only.png"
+          alt="Simbol Nurture Nugraha"
+          width="21"
+          height="34"
+          class="h-8 w-auto"
+        />
+        <span class="font-display text-lg font-bold tracking-tight text-ypni-gold">Nugraha</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label={lang === 'id' ? 'Navigasi Utama' : 'Primary Navigation'}>
+      {navRoutes.map((route) => {
+        const href = lang === 'id' ? route.idPath : route.enPath;
+        const label = lang === 'id' ? route.navLabelId : route.navLabelEn;
+        const active = route.key === pageKey;
+        return (
+          <a
+            href={href}
+            aria-current={active ? 'page' : undefined}
+            class={`rounded-lg px-3 py-2 text-sm font-semibold transition ${
+              active
+                ? 'bg-ypni-ivory text-ypni-gold shadow-[inset_0_-2px_0_#854F0B]'
+                : 'text-ypni-navy hover:bg-ypni-ivory hover:text-ypni-gold'
+            }`}
+          >
+            {label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <div
+        class="inline-flex overflow-hidden rounded-full border border-ypni-silver-mid bg-ypni-white"
+        role="group"
+        aria-label={lang === 'id' ? 'Pilih Bahasa' : 'Language Switcher'}
+      >
+        <a
+          href={mirror.id}
+          hreflang="id"
+          class={`px-3 py-1.5 text-xs font-bold transition ${
+            lang === 'id' ? 'bg-ypni-navy text-white' : 'text-ypni-slate hover:bg-ypni-ivory'
+          }`}
+        >
+          ID
+        </a>
+        <a
+          href={mirror.en}
+          hreflang="en"
+          class={`px-3 py-1.5 text-xs font-bold transition ${
+            lang === 'en' ? 'bg-ypni-navy text-white' : 'text-ypni-slate hover:bg-ypni-ivory'
+          }`}
+        >
+          EN
+        </a>
+      </div>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label={lang === 'id' ? 'Buka menu navigasi' : 'Open navigation menu'}
+        class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-ypni-silver-light text-ypni-navy hover:bg-ypni-ivory lg:hidden"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-nav-drawer"
+    class="hidden border-t border-ypni-silver-light bg-ypni-white px-5 py-3 lg:hidden"
+    aria-label={lang === 'id' ? 'Navigasi Seluler' : 'Mobile Navigation'}
+  >
+    <div class="grid gap-1">
+      {navRoutes.map((route) => {
+        const href = lang === 'id' ? route.idPath : route.enPath;
+        const label = lang === 'id' ? route.navLabelId : route.navLabelEn;
+        const active = route.key === pageKey;
+        return (
+          <a
+            href={href}
+            aria-current={active ? 'page' : undefined}
+            class={`block rounded-lg px-3 py-2.5 text-sm font-semibold ${
+              active ? 'bg-ypni-ivory text-ypni-gold' : 'text-ypni-navy hover:bg-ypni-ivory'
+            }`}
+          >
+            {label}
+          </a>
+        );
+      })}
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  if (toggleBtn && drawer) {
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!expanded));
+      drawer.classList.toggle('hidden');
+    });
+  }
+</script>

@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CORE_VALUES, META_COPY, MISSIONS } from '../data/copy';
+import type { Locale } from '../data/routes';
+
+export interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const meta = META_COPY[lang].philosophy;
+const values = CORE_VALUES[lang];
+const missions = MISSIONS[lang];
+---
+
+<BaseLayout lang={lang} pageKey="philosophy" title={meta.title} description={meta.description}>
+  <section class="border-b border-ypni-silver-light bg-ypni-ivory py-14">
+    <div class="mx-auto max-w-[1160px] px-5">
+      <p class="mb-2 text-xs font-bold tracking-[0.14em] text-ypni-navy uppercase">
+        YPNI-ARCH-002 · YPNI-ARCH-003 · YPNI-ARCH-007
+      </p>
+      <h1 class="mb-4 font-display text-3xl font-bold text-ypni-navy sm:text-5xl">
+        {lang === 'id'
+          ? 'Filosofi Pendidikan, Visi, Misi & Nilai'
+          : 'Educational Philosophy, Vision, Mission & Values'}
+      </h1>
+      <p class="max-w-[72ch] text-base leading-relaxed text-ypni-ink">
+        {lang === 'id'
+          ? 'Landasan filosofis yang dikunci sebagai penuntun arah seluruh penyelenggaraan pendidikan Yayasan Pendidikan Nugraha Indonesia.'
+          : 'The formally locked philosophical foundation guiding the educational direction of Yayasan Pendidikan Nugraha Indonesia.'}
+      </p>
+    </div>
+  </section>
+
+  <!-- Vision & Purpose -->
+  <section class="py-14">
+    <div class="mx-auto grid max-w-[1160px] gap-8 px-5 lg:grid-cols-2">
+      <article class="rounded-2xl border border-ypni-silver-light bg-white p-7 shadow-xs">
+        <span class="mb-2 block text-xs font-bold tracking-wider text-ypni-gold uppercase">
+          {lang === 'id' ? 'Tujuan Institusional (P1-R2)' : 'Institutional Purpose (P1-R2)'}
+        </span>
+        <p class="font-display text-xl leading-snug font-medium text-ypni-navy">
+          {lang === 'id'
+            ? '“YPNI ada untuk mengemban amanah pendidikan lintas generasi agar setiap anak memiliki kesempatan yang adil untuk bertumbuh menjadi pembelajar mandiri sepanjang hayat melalui perjalanan belajar yang bermakna, personal, dan berkesinambungan.”'
+            : '“YPNI exists to uphold intergenerational educational stewardship so that every child has a fair opportunity to grow into a lifelong independent learner through a meaningful, context-attentive, and continuous learning journey.”'}
+        </p>
+      </article>
+
+      <article class="rounded-2xl border border-ypni-silver-light bg-ypni-ivory p-7">
+        <span class="mb-2 block text-xs font-bold tracking-wider text-ypni-gold uppercase">
+          {lang === 'id' ? 'Visi Institusional (V-D-R3)' : 'Institutional Vision (V-D-R3)'}
+        </span>
+        <p class="font-display text-xl leading-snug font-medium text-ypni-navy">
+          {lang === 'id'
+            ? '“Terwujudnya generasi pembelajar mandiri sepanjang hayat yang bertumbuh melalui kesempatan pendidikan yang adil dan perjalanan belajar yang bermakna, personal, serta berkesinambungan, dalam institusi pendidikan tepercaya yang mampu meneruskan amanah pendidikan lintas generasi.”'
+            : '“To help nurture a generation of lifelong independent learners growing through fair educational opportunity and a meaningful, context-attentive, and continuous learning journey within a trustworthy educational institution capable of carrying forward its educational stewardship across generations.”'}
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Five Missions -->
+  <section class="border-y border-ypni-silver-light bg-ypni-ivory py-14">
+    <div class="mx-auto max-w-[1160px] px-5">
+      <h2 class="mb-6 font-display text-3xl font-semibold text-ypni-navy">
+        {lang === 'id' ? 'Lima Misi Institusional (M-D-R2)' : 'Five Institutional Missions (M-D-R2)'}
+      </h2>
+      <ol class="grid gap-4 md:grid-cols-2">
+        {missions.map((m, idx) => (
+          <li class="flex gap-4 rounded-xl border border-ypni-silver-light bg-white p-5">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ypni-navy text-xs font-bold text-white">
+              {idx + 1}
+            </span>
+            <p class="text-sm leading-relaxed text-ypni-ink">{m}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section class="py-14">
+    <div class="mx-auto max-w-[1160px] px-5">
+      <h2 class="mb-6 font-display text-3xl font-semibold text-ypni-navy">
+        {lang === 'id' ? 'Lima Nilai Inti (VAL-D-R2)' : 'Five Core Values (VAL-D-R2)'}
+      </h2>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        {values.map((v) => (
+          <article class="rounded-2xl border border-ypni-silver-light bg-white p-5">
+            <span class="mb-1.5 block font-display text-xs font-bold text-ypni-gold">{v.num}</span>
+            <h3 class="mb-2 text-base font-semibold text-ypni-navy">{v.title}</h3>
+            <p class="text-sm leading-relaxed text-ypni-ink">{v.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Non-Operational Educational Principles Summary -->
+  <section class="border-t border-ypni-silver-light bg-ypni-navy-deep py-14 text-white">
+    <div class="mx-auto max-w-[1160px] px-5">
+      <p class="mb-2 text-xs font-bold tracking-[0.14em] text-ypni-silver-mid uppercase">
+        YPNI-ARCH-007 · NUGRAHA EDUCATION SYSTEM (ARCHITECTURAL)
+      </p>
+      <h2 class="mb-4 font-display text-2xl font-semibold text-white sm:text-3xl">
+        {lang === 'id' ? 'Prinsip Sistem Pembelajaran Nugraha' : 'Principles of the Nugraha Education System'}
+      </h2>
+      <p class="max-w-[75ch] text-sm leading-relaxed text-ypni-silver-light sm:text-base">
+        {lang === 'id'
+          ? 'Arsitektur sistem pendidikan YPNI dirancang di atas keseimbangan antara martabat dan peran aktif peserta didik, perlindungan kompetensi akademik, adaptasi yang proporsional terhadap konteks anak, serta asesmen yang berpijak pada bukti dan tujuan belajar—bukan sekadar persaingan atau label prestasi instan. Seluruh rancangan pedagogis ini bersifat arsitektural dan belum dioperasionalkan sebagai satuan sekolah aktif.'
+          : "YPNI's educational architecture balances learner dignity and purposeful agency, protection of substantive domain competence, proportionate adaptation to learner context, and construct-anchored, evidence-based assessment—rather than premature competition or instant performance claims. This framework is currently architectural and is not yet deployed in an operating school."}
+      </p>
+    </div>
+  </section>
+</BaseLayout>

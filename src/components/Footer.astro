@@ -1,0 +1,130 @@
+---
+import institutional from '../data/institutional.json';
+import { ROUTES, type Locale } from '../data/routes';
+
+export interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const navPrimary = ROUTES.filter((r) => ['about', 'philosophy', 'roadmap', 'governance', 'heritage'].includes(r.key));
+const navSecondary = ROUTES.filter((r) => ['support', 'contact', 'privacy', 'terms'].includes(r.key));
+---
+
+<footer class="border-t border-ypni-silver-light bg-ypni-ivory pt-14 pb-9 text-ypni-ink">
+  <div class="mx-auto max-w-[1160px] px-5">
+    <div class="mb-10 grid gap-9 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <!-- Accountable institutional lockup on approved #F7F4EE Ivory substrate (>=380px functional threshold on md+) -->
+        <div class="mb-4 inline-block py-1">
+          <img
+            src="/assets/logos/3-ypni-institution-horizontal.png"
+            alt="Nugraha — Yayasan Pendidikan Nugraha Indonesia"
+            width="380"
+            height="101"
+            class="w-full max-w-[380px] h-auto"
+          />
+        </div>
+        <p class="mb-3 text-sm leading-relaxed">
+          {lang === 'id' ? (
+            <>
+              <strong>{institutional.legalName}</strong> ({institutional.shortName}) merupakan badan hukum yayasan pendidikan yang berdiri pada 2026 di Kabupaten Bandung. <strong>NUGRAHA</strong> adalah identitas publik layanan pendidikan yang dinaungi yayasan.
+            </>
+          ) : (
+            <>
+              <strong>{institutional.legalName}</strong> ({institutional.shortName}) is an Indonesian educational foundation established in 2026 in Kabupaten Bandung. <strong>NUGRAHA</strong> is the public-facing educational identity stewarded by the foundation.
+            </>
+          )}
+        </p>
+        <p class="text-xs leading-relaxed text-ypni-slate">
+          {institutional.legalRoots.akta} · SK Menteri Hukum RI No. {institutional.legalRoots.skAhu} ({institutional.legalRoots.skAhuDate}) · NIB {institutional.legalRoots.nib}
+        </p>
+      </div>
+
+      <div class="md:col-span-3">
+        <h2 class="mb-3 font-sans text-xs font-bold tracking-wider text-ypni-navy uppercase">
+          {lang === 'id' ? 'Institusi & Informasi' : 'Institution & Info'}
+        </h2>
+        <ul class="grid gap-2 text-sm">
+          {navPrimary.map((r) => (
+            <li>
+              <a
+                href={lang === 'id' ? r.idPath : r.enPath}
+                class="font-medium text-ypni-navy underline decoration-ypni-silver-mid underline-offset-4 hover:text-ypni-gold"
+              >
+                {lang === 'id' ? r.navLabelId : r.navLabelEn}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <h2 class="mb-3 font-sans text-xs font-bold tracking-wider text-ypni-navy uppercase">
+          {lang === 'id' ? 'Kontak Resmi & Hukum' : 'Official Contact & Legal'}
+        </h2>
+        <ul class="mb-4 grid gap-2 text-sm">
+          <li>
+            <span class="font-semibold text-ypni-navy">{lang === 'id' ? 'Alamat:' : 'Address:'}</span>{' '}
+            {institutional.address}
+          </li>
+          <li>
+            <span class="font-semibold text-ypni-navy">Email:</span>{' '}
+            <a href={`mailto:${institutional.email}`} class="text-ypni-navy underline underline-offset-4 hover:text-ypni-gold">
+              {institutional.email}
+            </a>
+          </li>
+          <li>
+            <span class="font-semibold text-ypni-navy">WhatsApp:</span>{' '}
+            <a
+              href={`https://wa.me/${institutional.whatsappE164}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-ypni-navy underline underline-offset-4 hover:text-ypni-gold"
+            >
+              {institutional.whatsappDisplay}
+            </a>
+          </li>
+          <li>
+            <span class="font-semibold text-ypni-navy">Instagram:</span>{' '}
+            <a
+              href={institutional.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-ypni-navy underline underline-offset-4 hover:text-ypni-gold"
+            >
+              {institutional.instagramHandle}
+            </a>
+          </li>
+        </ul>
+        <ul class="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+          {navSecondary.map((r) => (
+            <li>
+              <a
+                href={lang === 'id' ? r.idPath : r.enPath}
+                class="text-ypni-navy underline underline-offset-4 hover:text-ypni-gold"
+              >
+                {lang === 'id' ? r.navLabelId : r.navLabelEn}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-ypni-silver-mid pt-5 text-xs leading-relaxed text-ypni-slate">
+      <p class="mb-2">
+        {lang === 'id' ? (
+          <>
+            <strong>Catatan Transparansi & Kepatuhan:</strong> Saat ini YPNI belum membuka pengumpulan uang atau barang (donasi publik) secara daring. Satuan pendidikan formal NUGRAHA berada dalam tahap persiapan (TK NUGRAHA) dan rencana pengembangan masa depan (SD, SMP, SMA, SMK NUGRAHA), serta belum beroperasi saat ini.
+          </>
+        ) : (
+          <>
+            <strong>Transparency & Compliance Notice:</strong> YPNI does not currently conduct online public monetary fundraising. Formal NUGRAHA education units are currently in preparation (TK NUGRAHA) or long-term planning (SD, SMP, SMA, SMK NUGRAHA) and are not yet operating.
+          </>
+        )}
+      </p>
+      <p>&copy; 2026 {institutional.legalName}.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,19 @@
+{
+  "order": 2,
+  "unitName": "SD NUGRAHA",
+  "stateClassification": "FUTURE",
+  "isOperational": false,
+  "evidenceRef": "YPNI-ARCH-001 v1.0 / YPNI-DEC-2026-001",
+  "id": {
+    "badgeLabel": "Rencana Masa Depan",
+    "subtitle": "Jenjang Sekolah Dasar",
+    "summary": "SD NUGRAHA direncanakan untuk pengembangan di masa depan dan belum beroperasi saat ini.",
+    "readinessNote": "Disiapkan dalam peta jalan jangka panjang untuk menjaga kesinambungan pendidikan karakter dan literasi setelah jenjang usia dini, bergantung pada kesiapan institusional dan perizinan di masa mendatang."
+  },
+  "en": {
+    "badgeLabel": "Future Plan",
+    "subtitle": "Planned Primary School Unit",
+    "summary": "SD NUGRAHA is planned for future development and is not currently operating.",
+    "readinessNote": "Included in YPNI's long-term roadmap to support educational continuity beyond early childhood, subject to future institutional readiness and regulatory authorization."
+  }
+}

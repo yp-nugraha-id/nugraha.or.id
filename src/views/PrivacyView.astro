@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import institutional from '../data/institutional.json';
+import { META_COPY } from '../data/copy';
+import type { Locale } from '../data/routes';
+
+export interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const meta = META_COPY[lang].privacy;
+---
+
+<BaseLayout lang={lang} pageKey="privacy" title={meta.title} description={meta.description}>
+  <section class="border-b border-ypni-silver-light bg-ypni-ivory py-12">
+    <div class="mx-auto max-w-[1160px] px-5">
+      <p class="mb-2 text-xs font-bold tracking-[0.14em] text-ypni-navy uppercase">
+        UU NO. 27 TAHUN 2022 · {institutional.legalName}
+      </p>
+      <h1 class="font-display text-3xl font-bold text-ypni-navy sm:text-4xl">
+        {lang === 'id' ? 'Kebijakan Privasi' : 'Privacy Policy'}
+      </h1>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="mx-auto max-w-[820px] space-y-6 px-5 text-sm leading-relaxed text-ypni-ink sm:text-base">
+      {lang === 'id' ? (
+        <>
+          <p>
+            Kebijakan Privasi ini menjelaskan bagaimana <strong>{institutional.legalName}</strong> ({institutional.shortName}) selaku Pengendali Data Pribadi memproses informasi yang Anda kirimkan melalui situs web resmi <code>nugraha.or.id</code> sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP).
+          </p>
+          <h2 class="font-display text-xl font-semibold text-ypni-navy">1. Data yang Dikumpulkan</h2>
+          <p>
+            Situs web ini bersifat informasional. Kami hanya memproses data pribadi yang Anda kirimkan secara sukarela melalui formulir penjajakan kemitraan atau korespondensi ke email resmi kami, yaitu nama lengkap, nama instansi (opsional), alamat email, nomor telepon/WhatsApp (opsional), dan isi pesan. Situs ini tidak memproses data transaksi keuangan atau kartu pembayaran.
+          </p>
+          <h2 class="font-display text-xl font-semibold text-ypni-navy">2. Tujuan & Dasar Pemrosesan</h2>
+          <p>
+            Data digunakan secara terbatas berdasarkan persetujuan eksplisit Anda semata untuk menanggapi pertanyaan kelembagaan, menjajaki kerja sama atau dukungan sarana (CSR), serta mengirimkan pembaruan resmi apabila Anda memintanya. Kami tidak menjual atau membagikan data Anda untuk tujuan periklanan pihak ketiga.
+          </p>
+          <h2 class="font-display text-xl font-semibold text-ypni-navy">3. Hak Subjek Data & Kontak</h2>
+          <p>
+            Anda berhak meminta akses, pembaruan, koreksi, penarikan persetujuan, atau penghapusan data pribadi Anda dengan menghubungi <strong>{institutional.email}</strong> atau melalui alamat resmi kami di {institutional.address}.
+          </p>
+        </>
+      ) : (
+        <>
+          <p>
+            This Privacy Policy explains how <strong>{institutional.legalName}</strong> ({institutional.shortName}), acting as Personal Data Controller, processes information submitted through <code>nugraha.or.id</code> in compliance with Indonesia's Personal Data Protection Law (Law No. 27 of 2022 / UU PDP).
+          </p>
+          <h2 class="font-display text-xl font-semibold text-ypni-navy">1. Information Collected</h2>
+          <p>
+            This website is informational and non-transactional. We process personal data only when voluntarily submitted via our partnership inquiry form or official email correspondence—limited to your name, optional organization, email address, optional phone/WhatsApp number, and message summary. No payment or donation card data is collected.
+          </p>
+          <h2 class="font-display text-xl font-semibold text-ypni-navy">2. Purpose & Lawful Basis</h2>
+          <p>
+            Contact details are processed strictly upon your explicit consent solely to respond to institutional inquiries, evaluate CSR/in-kind or program collaborations, or provide requested official updates. We do not sell personal data or deploy third-party advertising trackers.
+          </p>
+          <h2 class="font-display text-xl font-semibold text-ypni-navy">3. Data Subject Rights & Contact</h2>
+          <p>
+            You may request access, correction, withdrawal of consent, or deletion of your contact data at any time by writing to <strong>{institutional.email}</strong> or to our office at {institutional.address}.
+          </p>
+        </>
+      )}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,19 @@
+{
+  "order": 1,
+  "unitName": "TK NUGRAHA",
+  "stateClassification": "TRANSITION",
+  "isOperational": false,
+  "evidenceRef": "YPNI-ARCH-008 v1.0 / YPNI-DEC-2026-037",
+  "id": {
+    "badgeLabel": "Tahap Persiapan / Transisi",
+    "subtitle": "Satuan Pendidikan Anak Usia Dini Perintis (Genesis School)",
+    "summary": "TK NUGRAHA sedang dipersiapkan sebagai satuan pendidikan formal perintis YPNI dan belum beroperasi sebagai sekolah saat ini.",
+    "readinessNote": "Arsitektur kurikulum dan kerangka pembelajaran telah dirancang melalui YPNI-ARCH-008, sementara pemenuhan prasyarat tata ruang, PBG, SLF, dan perizinan operasional pendidikan sektoral masih berlangsung. Pendaftaran peserta didik baru belum dibuka."
+  },
+  "en": {
+    "badgeLabel": "In Preparation (Transition)",
+    "subtitle": "Planned Genesis Early-Childhood Education Unit",
+    "summary": "TK NUGRAHA is currently in preparation and not yet operating as a school.",
+    "readinessNote": "Its architectural curriculum blueprint is established under YPNI-ARCH-008, while prerequisite spatial, building (PBG/SLF), and sectoral education licensing processes remain ongoing. Student admissions are not open."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "order": 4,
+  "unitName": "SMA NUGRAHA",
+  "stateClassification": "FUTURE",
+  "isOperational": false,
+  "evidenceRef": "YPNI-ARCH-001 v1.0 / YPNI-DEC-2026-001",
+  "id": {
+    "badgeLabel": "Rencana Masa Depan",
+    "subtitle": "Jenjang Sekolah Menengah Atas",
+    "summary": "SMA NUGRAHA direncanakan untuk pengembangan di masa depan dan belum beroperasi saat ini.",
+    "readinessNote": "Disiapkan dalam peta jalan jangka panjang sebagai kelanjutan pembinaan karakter dan kemandirian belajar menuju kedewasaan."
+  },
+  "en": {
+    "badgeLabel": "Future Plan",
+    "subtitle": "Planned Senior Secondary School Unit",
+    "summary": "SMA NUGRAHA is planned for future development and is not currently operating.",
+    "readinessNote": "Part of YPNI's long-term educational roadmap; not currently operating or accepting applications."
+  }
+}

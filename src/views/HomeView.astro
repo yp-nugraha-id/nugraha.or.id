@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StateBadge from '../components/StateBadge.astro';
+import institutional from '../data/institutional.json';
+import { CORE_VALUES, META_COPY } from '../data/copy';
+import { getRoutePath, type Locale } from '../data/routes';
+
+export interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const meta = META_COPY[lang].home;
+const values = CORE_VALUES[lang];
+const govUrl = getRoutePath('governance', lang);
+const supportUrl = getRoutePath('support', lang);
+const roadmapUrl = getRoutePath('roadmap', lang);
+---
+
+<BaseLayout lang={lang} pageKey="home" title={meta.title} description={meta.description}>
+  <!-- Hero Section (Light/Ivory substrate compliant with Colorway B) -->
+  <section class="border-b border-ypni-silver-light bg-gradient-to-b from-ypni-ivory to-ypni-white py-16 lg:py-20">
+    <div class="mx-auto grid max-w-[1160px] items-center gap-10 px-5 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-7">
+        <p class="mb-3 text-xs font-bold tracking-[0.14em] text-ypni-navy uppercase">
+          {institutional.legalName}
+        </p>
+        <h1 class="mb-5 font-display text-4xl leading-[1.12] font-bold text-ypni-navy sm:text-5xl">
+          {lang === 'id'
+            ? 'Mengemban Amanah Pendidikan Lintas Generasi'
+            : 'Upholding Intergenerational Educational Stewardship'}
+        </h1>
+        <p class="max-w-[65ch] text-base leading-relaxed text-ypni-ink sm:text-[17px]">
+          {lang === 'id' ? (
+            <>
+              YPNI adalah institusi pendidikan yang mengemban amanah pendidikan lintas generasi, dengan orientasi pada pertumbuhan manusia, kesempatan yang adil, dan pembelajaran yang bermakna. Melalui identitas publik <strong>Nugraha</strong>, kami mempersiapkan perjalanan belajar yang personal dan berkesinambungan dari usia dini hingga jenjang menengah.
+            </>
+          ) : (
+            <>
+              <strong>{institutional.legalName}</strong> ({institutional.shortName}) is an educational institution dedicated to intergenerational educational stewardship, oriented toward human growth, fair opportunity, and meaningful learning. Through our public educational identity <strong>Nugraha</strong>, we are preparing a coherent, context-attentive learning journey from early childhood through secondary levels.
+            </>
+          )}
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3.5">
+          <a
+            href={govUrl}
+            class="inline-flex items-center justify-center rounded-lg bg-ypni-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-ypni-navy-deep"
+          >
+            {lang === 'id' ? 'Kenali Tata Kelola & Legalitas' : 'Explore Governance & Legal Standing'}
+          </a>
+          <a
+            href={supportUrl}
+            class="inline-flex items-center justify-center rounded-lg border-[1.5px] border-ypni-navy bg-white px-5 py-3 text-sm font-semibold text-ypni-navy transition hover:bg-ypni-ivory"
+          >
+            {lang === 'id' ? 'Kemitraan & Dukungan Kelembagaan' : 'Partnerships & Institutional Support'}
+          </a>
+        </div>
+      </div>
+
+      <aside
+        class="rounded-2xl border border-ypni-silver-light border-t-4 border-t-ypni-gold bg-white p-7 shadow-sm lg:col-span-5"
+        aria-label={lang === 'id' ? 'Ringkasan Legalitas dan Tahap' : 'Legal & Stage Summary'}
+      >
+        <StateBadge state="CURRENT" label={lang === 'id' ? 'BADAN HUKUM AKTIF' : 'ACTIVE LEGAL ENTITY'} />
+        <h2 class="mt-3 mb-4 font-sans text-lg font-semibold text-ypni-navy">
+          {lang === 'id' ? 'Identitas Hukum & Tahap Saat Ini' : 'Legal Identity & Current Stage'}
+        </h2>
+        <ul class="grid gap-3 text-sm leading-relaxed text-ypni-ink">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-ypni-gold" aria-hidden="true"></span>
+            <span>
+              <strong>{institutional.legalName}</strong> — Akta No. 6 (29 Sep 2026) & SK Menkumham {institutional.legalRoots.skAhu}.
+            </span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-ypni-gold" aria-hidden="true"></span>
+            <span>
+              {lang === 'id' ? (
+                <><strong>TK NUGRAHA</strong> dalam tahap persiapan & perizinan; belum beroperasi sebagai sekolah saat ini.</>
+              ) : (
+                <><strong>TK NUGRAHA</strong> is currently in preparation and licensing readiness; not yet operating as a school.</>
+              )}
+            </span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-ypni-gold" aria-hidden="true"></span>
+            <span>
+              {lang === 'id' ? (
+                <><strong>Penggalangan dana publik (PUB) belum dibuka</strong>; website memfasilitasi penjajakan kemitraan resmi non-transaksional.</>
+              ) : (
+                <><strong>Public monetary fundraising (PUB) is not active</strong>; this site facilitates formal non-transactional partnership inquiries.</>
+              )}
+            </span>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Purpose Strip (Dark Navy Text-Only — Strictly NO Colorway B Logo on dark bg) -->
+  <section class="bg-ypni-navy-deep py-16 text-white">
+    <div class="mx-auto max-w-[1160px] px-5">
+      <p class="mb-3 text-xs font-bold tracking-[0.14em] text-ypni-silver-mid uppercase">
+        {lang === 'id' ? 'TUJUAN INSTITUSIONAL TERKUNCI (YPNI-ARCH-002)' : 'LOCKED INSTITUTIONAL PURPOSE (YPNI-ARCH-002)'}
+      </p>
+      <blockquote class="max-w-[58ch] font-display text-2xl leading-[1.38] font-medium text-white sm:text-[32px]">
+        {lang === 'id'
+          ? '“YPNI ada untuk mengemban amanah pendidikan lintas generasi agar setiap anak memiliki kesempatan yang adil untuk bertumbuh menjadi pembelajar mandiri sepanjang hayat melalui perjalanan belajar yang bermakna, personal, dan berkesinambungan.”'
+          : '“YPNI exists to uphold intergenerational educational stewardship so that every child has a fair opportunity to grow into a lifelong independent learner through a meaningful, context-attentive, and continuous learning journey.”'}
+      </blockquote>
+      <p class="mt-4 max-w-[70ch] text-sm leading-relaxed text-ypni-silver-light">
+        {lang === 'id'
+          ? 'Orientasi etis ini bukan jaminan penerimaan universal atau hasil individu tertentu, dan dijalankan sesuai mutu, keselamatan, kepatuhan hukum, serta kapasitas institusi.'
+          : 'This ethical orientation is not a promise of universal admission or guaranteed individual outcomes, and is pursued within boundaries of quality, safety, legal compliance, and institutional capacity.'}
+      </p>
+    </div>
+  </section>
+
+  <!-- Five Core Values -->
+  <section class="py-16">
+    <div class="mx-auto max-w-[1160px] px-5">
+      <p class="mb-2 text-xs font-bold tracking-[0.14em] text-ypni-navy uppercase">
+        {lang === 'id' ? 'PRINSIP PENGAMBILAN KEPUTUSAN' : 'GUIDING DECISION PRINCIPLES'}
+      </p>
+      <h2 class="mb-8 font-display text-3xl font-semibold text-ypni-navy sm:text-4xl">
+        {lang === 'id' ? 'Lima Nilai Inti Penuntun' : 'Five Core Guiding Values'}
+      </h2>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        {values.map((v) => (
+          <article class="rounded-2xl border border-ypni-silver-light bg-white p-6 shadow-xs">
+            <span class="mb-2 block font-display text-xs font-bold text-ypni-gold">{v.num}</span>
+            <h3 class="mb-2 text-base font-semibold text-ypni-navy">{v.title}</h3>
+            <p class="text-sm leading-relaxed text-ypni-ink">{v.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Stage Transparency Snapshot -->
+  <section class="border-t border-ypni-silver-light bg-ypni-ivory py-16">
+    <div class="mx-auto max-w-[1160px] px-5">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="mb-2 text-xs font-bold tracking-[0.14em] text-ypni-navy uppercase">
+            {lang === 'id' ? 'TRANSPARANSI TAHAP INSTITUSI' : 'INSTITUTIONAL STAGE TRANSPARENCY'}
+          </p>
+          <h2 class="font-display text-3xl font-semibold text-ypni-navy sm:text-4xl">
+            {lang === 'id' ? 'Status Nyata Yayasan & Peta Jalan Pendidikan' : 'Verified Foundation Standing & Roadmap'}
+          </h2>
+        </div>
+        <a href={roadmapUrl} class="text-sm font-semibold text-ypni-navy underline underline-offset-4 hover:text-ypni-gold">
+          {lang === 'id' ? 'Lihat detail peta jalan →' : 'View detailed roadmap →'}
+        </a>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="rounded-2xl border border-ypni-silver-light bg-white p-6 shadow-xs">
+          <StateBadge state="CURRENT" label={lang === 'id' ? 'AKTIF / BERBADAN HUKUM' : 'ACTIVE / LEGAL ENTITY'} />
+          <h3 class="mt-3 mb-2 text-lg font-semibold text-ypni-navy">YPNI</h3>
+          <p class="text-sm leading-relaxed">
+            {lang === 'id'
+              ? 'YAYASAN PENDIDIKAN NUGRAHA INDONESIA berdiri sah secara hukum di Kabupaten Bandung sejak 29 September 2026.'
+              : 'YAYASAN PENDIDIKAN NUGRAHA INDONESIA is legally established in Kabupaten Bandung as of 29 September 2026.'}
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-ypni-silver-light bg-white p-6 shadow-xs">
+          <StateBadge state="TRANSITION" label={lang === 'id' ? 'TAHAP PERSIAPAN / TRANSISI' : 'IN PREPARATION (TRANSITION)'} />
+          <h3 class="mt-3 mb-2 text-lg font-semibold text-ypni-navy">TK NUGRAHA</h3>
+          <p class="text-sm leading-relaxed">
+            {lang === 'id'
+              ? 'Unit perintis sedang dipersiapkan secara arsitektural dan administratif perizinan, dan belum beroperasi sebagai sekolah saat ini.'
+              : 'Our planned genesis early-childhood unit is currently in architectural and licensing preparation and is not yet operating as a school.'}
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-ypni-silver-light bg-white p-6 shadow-xs">
+          <StateBadge state="FUTURE" label={lang === 'id' ? 'RENCANA MASA DEPAN' : 'FUTURE PLAN'} />
+          <h3 class="mt-3 mb-2 text-lg font-semibold text-ypni-navy">SD · SMP · SMA · SMK NUGRAHA</h3>
+          <p class="text-sm leading-relaxed">
+            {lang === 'id'
+              ? 'Merupakan rencana pengembangan masa depan dalam peta jalan berkesinambungan dan belum beroperasi saat ini.'
+              : 'Planned for long-term continuous pathway development; not currently operational.'}
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparency Callout -->
+  <section class="py-14">
+    <div class="mx-auto max-w-[1160px] px-5">
+      <div class="flex flex-col justify-between gap-6 rounded-2xl border border-ypni-silver-light bg-white p-8 shadow-xs md:flex-row md:items-center">
+        <div class="max-w-[68ch]">
+          <h2 class="mb-2 font-display text-2xl font-semibold text-ypni-navy">
+            {lang === 'id' ? 'Transparansi Sejak Hari Pertama' : 'Transparency from Day One'}
+          </h2>
+          <p class="text-sm leading-relaxed text-ypni-ink">
+            {lang === 'id'
+              ? 'Kami membangun kepercayaan bukan dari klaim berlebih, melainkan melalui pemisahan tiga organ tata kelola (Pembina, Pengurus, Pengawas), pemisahan aset yang tertib, serta akuntabilitas kepada mitra dan masyarakat.'
+              : 'We build trust not through inflated claims, but through three-organ governance (Pembina, Pengurus, Pengawas), disciplined asset separation, and verifiable accountability to partners and the public.'}
+          </p>
+        </div>
+        <a
+          href={supportUrl}
+          class="inline-flex shrink-0 items-center justify-center rounded-lg bg-ypni-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-ypni-navy-deep"
+        >
+          {lang === 'id' ? 'Penjajakan Kemitraan' : 'Partnership Inquiry'}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

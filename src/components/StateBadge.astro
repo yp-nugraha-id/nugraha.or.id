@@ -1,0 +1,39 @@
+---
+export interface Props {
+  state: 'CURRENT' | 'TRANSITION' | 'FUTURE' | 'HERITAGE';
+  label: string;
+}
+
+const { state, label } = Astro.props;
+
+const styleMap = {
+  CURRENT: 'text-[#0B6E54] bg-[#ECFDF5] border-[#A7F3D0]',
+  TRANSITION: 'text-[#854F0B] bg-[#FDF7ED] border-[#EAD5B5]',
+  FUTURE: 'text-[#0E2F5F] bg-[#EEF3F8] border-[#C7D4E4]',
+  HERITAGE: 'text-[#475569] bg-[#F1F5F9] border-[#CBD5E1]',
+};
+---
+
+<span class={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold tracking-wide ${styleMap[state]}`}>
+  {state === 'CURRENT' && (
+    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+    </svg>
+  )}
+  {state === 'TRANSITION' && (
+    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm.75-13a.75.75 0 00-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 000-1.5h-3.25V5z" clip-rule="evenodd" />
+    </svg>
+  )}
+  {state === 'FUTURE' && (
+    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
+    </svg>
+  )}
+  {state === 'HERITAGE' && (
+    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path d="M2 4.25A2.25 2.25 0 014.25 2h11.5A2.25 2.25 0 0118 4.25v2.5A2.25 2.25 0 0115.75 9H4.25A2.25 2.25 0 012 6.75v-2.5zm0 9A2.25 2.25 0 014.25 11h11.5A2.25 2.25 0 0118 13.25v2.5A2.25 2.25 0 0115.75 18H4.25A2.25 2.25 0 012 15.75v-2.5z" />
+    </svg>
+  )}
+  <span>{label}</span>
+</span>

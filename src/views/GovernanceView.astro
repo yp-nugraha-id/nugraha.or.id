@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StateBadge from '../components/StateBadge.astro';
+import institutional from '../data/institutional.json';
+import { META_COPY } from '../data/copy';
+import type { Locale } from '../data/routes';
+
+export interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const meta = META_COPY[lang].governance;
+---
+
+<BaseLayout lang={lang} pageKey="governance" title={meta.title} description={meta.description}>
+  <section class="border-b border-ypni-silver-light bg-ypni-ivory py-14">
+    <div class="mx-auto max-w-[1160px] px-5">
+      <div class="mb-7 flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-ypni-silver-light bg-white p-6 sm:p-8">
+        <!-- OYA04 rendered at up to 420px (>= 380px functional threshold) on pure #FFFFFF -->
+        <img
+          src="/assets/logos/3-ypni-institution-horizontal.png"
+          alt="Nugraha — Yayasan Pendidikan Nugraha Indonesia"
+          width="420"
+          height="111"
+          class="w-full max-w-[420px] h-auto"
+        />
+        <div class="max-w-[460px]">
+          <StateBadge state="CURRENT" label={lang === 'id' ? 'BADAN HUKUM AKTIF' : 'ACTIVE LEGAL ENTITY'} />
+          <p class="mt-2 text-sm leading-relaxed text-ypni-ink">
+            {lang === 'id' ? (
+              <>
+                Seluruh tanggung jawab hukum, perizinan, perjanjian kemitraan, dan penatalayanan aset berada pada badan hukum <strong>{institutional.legalName}</strong>.
+              </>
+            ) : (
+              <>
+                All legal, licensing, contractual, and stewardship accountability remains strictly with <strong>{institutional.legalName}</strong>.
+              </>
+            )}
+          </p>
+        </div>
+      </div>
+
+      <h1 class="mb-3 font-display text-3xl font-bold text-ypni-navy sm:text-5xl">
+        {lang === 'id' ? 'Tata Kelola, Legalitas & Akuntabilitas' : 'Governance, Legal Standing & Accountability'}
+      </h1>
+      <p class="max-w-[72ch] text-base leading-relaxed text-ypni-ink">
+        {lang === 'id'
+          ? 'Landasan hukum pendirian yayasan, susunan organ berdasarkan pengesahan Kementerian Hukum RI, dan komitmen pemisahan aset.'
+          : 'Verified legal establishment records, statutory three-organ governance under Ministerial Decree, and asset stewardship discipline.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="mx-auto max-w-[1160px] space-y-12 px-5">
+      <!-- Legal Roots Table -->
+      <div>
+        <h2 class="mb-5 font-display text-2xl font-semibold text-ypni-navy sm:text-3xl">
+          {lang === 'id' ? 'Identitas & Legalitas Resmi' : 'Verified Legal Standing'}
+        </h2>
+        <div class="overflow-x-auto rounded-2xl border border-ypni-silver-light bg-white">
+          <table class="w-full border-collapse text-left text-sm">
+            <tbody>
+              <tr class="border-b border-ypni-silver-light">
+                <th class="w-1/3 bg-ypni-ivory px-5 py-4 font-semibold text-ypni-navy">
+                  {lang === 'id' ? 'Nama Badan Hukum' : 'Authoritative Legal Name'}
+                </th>
+                <td class="px-5 py-4"><strong>{institutional.legalName}</strong> ({institutional.shortName})</td>
+              </tr>
+              <tr class="border-b border-ypni-silver-light">
+                <th class="bg-ypni-ivory px-5 py-4 font-semibold text-ypni-navy">
+                  {lang === 'id' ? 'Kedudukan & Alamat' : 'Domicile & Address'}
+                </th>
+                <td class="px-5 py-4">{institutional.address}</td>
+              </tr>
+              <tr class="border-b border-ypni-silver-light">
+                <th class="bg-ypni-ivory px-5 py-4 font-semibold text-ypni-navy">
+                  {lang === 'id' ? 'Akta Pendirian' : 'Establishment Deed'}
+                </th>
+                <td class="px-5 py-4">{institutional.legalRoots.akta}</td>
+              </tr>
+              <tr class="border-b border-ypni-silver-light">
+                <th class="bg-ypni-ivory px-5 py-4 font-semibold text-ypni-navy">
+                  {lang === 'id' ? 'Pengesahan Menteri' : 'Ministerial Approval'}
+                </th>
+                <td class="px-5 py-4">
+                  SK Menteri Hukum RI No. <code class="rounded bg-ypni-ivory px-1.5 py-0.5 text-xs font-semibold">{institutional.legalRoots.skAhu}</code> ({institutional.legalRoots.skAhuDate})
+                </td>
+              </tr>
+              <tr class="border-b border-ypni-silver-light">
+                <th class="bg-ypni-ivory px-5 py-4 font-semibold text-ypni-navy">
+                  {lang === 'id' ? 'Perizinan Berusaha (OSS)' : 'Business Registration (OSS)'}
+                </th>
+                <td class="px-5 py-4">
+                  {lang === 'id'
+                    ? `NIB ${institutional.legalRoots.nib} (KBLI ${institutional.legalRoots.kbli} — Risiko Tinggi; izin operasional sektoral pendidikan diproses terpisah melalui instansi berwenang dan belum diterbitkan)`
+                    : `NIB ${institutional.legalRoots.nib} (KBLI ${institutional.legalRoots.kbli} — High Risk; sectoral education operational permit is processed separately through competent education authorities and has not yet been issued)`}
+                </td>
+              </tr>
+              <tr>
+                <th class="bg-ypni-ivory px-5 py-4 font-semibold text-ypni-navy">
+                  {lang === 'id' ? 'Registrasi Pajak' : 'Tax Registration'}
+                </th>
+                <td class="px-5 py-4">
+                  {lang === 'id'
+                    ? `NPWP terdaftar atas nama ${institutional.legalName} (${institutional.legalRoots.npwpDate})`
+                    : `NPWP registered in the name of ${institutional.legalName} (${institutional.legalRoots.npwpDate})`}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Three Statutory Organs -->
+      <div>
+        <h2 class="mb-3 font-display text-2xl font-semibold text-ypni-navy sm:text-3xl">
+          {lang === 'id' ? 'Tiga Organ Yayasan (SK AHU)' : 'Three Statutory Organs (SK AHU)'}
+        </h2>
+        <p class="mb-6 max-w-[72ch] text-sm leading-relaxed text-ypni-ink">
+          {lang === 'id'
+            ? 'Sesuai UU Yayasan dan Anggaran Dasar (YPNI-ARCH-004), tata kelola memisahkan kewenangan penetapan arah dan pengesahan (Pembina), pengelolaan dan perwakilan hukum (Pengurus), serta pengawasan independen (Pengawas).'
+            : 'In accordance with Indonesian Foundation Law and YPNI Governance Architecture (YPNI-ARCH-004), authority is strictly separated across strategic trusteeship (Pembina), executive management (Pengurus), and independent oversight (Pengawas).'}
+        </p>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <article class="rounded-2xl border border-ypni-silver-light bg-ypni-ivory p-6">
+            <span class="mb-2 block font-display text-xs font-bold tracking-wider text-ypni-gold uppercase">PEMBINA</span>
+            {institutional.organs.pembina.map((m) => (
+              <div>
+                <h3 class="text-lg font-semibold text-ypni-navy">{m.name}</h3>
+                <p class="mt-1 text-sm text-ypni-ink">{lang === 'id' ? m.roleId : m.roleEn}</p>
+              </div>
+            ))}
+          </article>
+
+          <article class="rounded-2xl border border-ypni-silver-light bg-white p-6 shadow-xs">
+            <span class="mb-2 block font-display text-xs font-bold tracking-wider text-ypni-gold uppercase">PENGURUS</span>
+            <ul class="space-y-3">
+              {institutional.organs.pengurus.map((m) => (
+                <li>
+                  <p class="font-semibold text-ypni-navy">{m.name}</p>
+                  <p class="text-xs text-ypni-slate">{lang === 'id' ? m.roleId : m.roleEn}</p>
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          <article class="rounded-2xl border border-ypni-silver-light bg-ypni-ivory p-6">
+            <span class="mb-2 block font-display text-xs font-bold tracking-wider text-ypni-gold uppercase">PENGAWAS</span>
+            {institutional.organs.pengawas.map((m) => (
+              <div>
+                <h3 class="text-lg font-semibold text-ypni-navy">{m.name}</h3>
+                <p class="mt-1 text-sm text-ypni-ink">{lang === 'id' ? m.roleId : m.roleEn}</p>
+              </div>
+            ))}
+          </article>
+        </div>
+      </div>
+
+      <!-- Asset Stewardship & Annual Reporting -->
+      <div class="rounded-2xl border border-ypni-silver-light bg-white p-7 shadow-xs">
+        <h2 class="mb-4 font-display text-2xl font-semibold text-ypni-navy">
+          {lang === 'id' ? 'Pemisahan Aset & Penatalayanan CSR' : 'Asset Separation & CSR Stewardship'}
+        </h2>
+        <div class="space-y-4 text-sm leading-relaxed text-ypni-ink">
+          <p>
+            {lang === 'id' ? (
+              <>
+                <strong>Batas Properti Pendukung (YPNI-PROP-EVID-003):</strong> Lahan dan bangunan pendukung persiapan (273 m² lahan / 114,65 m² bangunan) merupakan milik pribadi pendiri (AJB No. 166 A/2022) yang dimanfaatkan oleh YPNI berdasarkan <em>Perjanjian Pinjam Pakai</em> Nomor 005/YPNI/X/2026 tanggal 22 Oktober 2026, dan tidak diklaim sebagai aset milik yayasan.
+              </>
+            ) : (
+              <>
+                <strong>Supporting Property Boundary (YPNI-PROP-EVID-003):</strong> Supporting preparation land and building (273 m² land / 114.65 m² building) are founder-owned (AJB No. 166 A/2022) and utilized by YPNI under <em>Pinjam Pakai</em> Agreement No. 005/YPNI/X/2026 (22 October 2026), not claimed as foundation-owned assets.
+              </>
+            )}
+          </p>
+          <p>
+            {lang === 'id' ? (
+              <>
+                <strong>Preseden Hibah CSR (YPNI-EVID-ASSET-001):</strong> Pada 26 Oktober 2026, YPNI menerima bantuan hibah CSR perangkat pendukung pembelajaran digital dari YBPPI (12 unit/paket: 1 proyektor, 1 layar tripod, 4 PC rakitan, 2 monitor, dan 4 paket keyboard/mouse) yang didokumentasikan melalui <em>Berita Acara Serah Terima</em> resmi serta pencatatan inventaris terkendali.
+              </>
+            ) : (
+              <>
+                <strong>CSR In-Kind Stewardship Precedent (YPNI-EVID-ASSET-001):</strong> On 26 October 2026, YPNI received a CSR digital learning equipment grant from YBPPI (12 items/packages: 1 projector, 1 tripod screen, 4 assembled PCs, 2 monitors, and 4 keyboard/mouse sets), documented via signed handover minutes (<em>Berita Acara</em>) and controlled intake tracking.
+              </>
+            )}
+          </p>
+          <p>
+            {lang === 'id' ? (
+              <>
+                <strong>Akuntabilitas Laporan Tahunan (Akta Pasal 34–35):</strong> Tahun buku pertama YPNI ditutup pada 31 Desember 2026, dan laporan tahunan (kegiatan serta keuangan) disusun paling lambat 5 bulan setelah akhir tahun buku untuk disahkan oleh Rapat Pembina. Ringkasan laporan akuntabilitas akan dipublikasikan di halaman ini setelah pengesahan resmi.
+              </>
+            ) : (
+              <>
+                <strong>Annual Accountability Reporting (Deed Art. 34–35):</strong> YPNI's first fiscal year closes on 31 December 2026, with the annual activity and financial report prepared within five months for ratification by the Pembina. Public summary reports will be archived here after formal ratification.
+              </>
+            )}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

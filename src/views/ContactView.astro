@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import institutional from '../data/institutional.json';
+import { META_COPY } from '../data/copy';
+import type { Locale } from '../data/routes';
+
+export interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const meta = META_COPY[lang].contact;
+---
+
+<BaseLayout lang={lang} pageKey="contact" title={meta.title} description={meta.description}>
+  <section class="border-b border-ypni-silver-light bg-ypni-ivory py-14">
+    <div class="mx-auto max-w-[1160px] px-5">
+      <p class="mb-2 text-xs font-bold tracking-[0.14em] text-ypni-navy uppercase">
+        {institutional.legalName}
+      </p>
+      <h1 class="mb-4 font-display text-3xl font-bold text-ypni-navy sm:text-5xl">
+        {lang === 'id' ? 'Kontak Resmi & Verifikasi Kanal' : 'Official Contact & Channel Verification'}
+      </h1>
+      <p class="max-w-[70ch] text-base leading-relaxed text-ypni-ink">
+        {lang === 'id'
+          ? 'Gunakan kanal resmi di bawah ini untuk korespondensi kelembagaan, verifikasi informasi, dan komunikasi bersama Pengurus.'
+          : 'Use the verified channels below for institutional correspondence, verification, and communication with the Pengurus.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="mx-auto grid max-w-[1160px] gap-8 px-5 lg:grid-cols-12">
+      <div class="space-y-6 lg:col-span-5">
+        <div class="rounded-2xl border border-ypni-silver-light bg-white p-7 shadow-xs">
+          <h2 class="mb-4 font-display text-xl font-semibold text-ypni-navy">
+            {lang === 'id' ? 'Saluran Komunikasi Terverifikasi' : 'Verified Channels'}
+          </h2>
+          <dl class="space-y-4 text-sm">
+            <div>
+              <dt class="font-bold text-ypni-navy">{lang === 'id' ? 'Alamat Kantor / Kedudukan' : 'Office Address'}</dt>
+              <dd class="mt-0.5 text-ypni-ink">{institutional.address}</dd>
+            </div>
+            <div>
+              <dt class="font-bold text-ypni-navy">Email</dt>
+              <dd class="mt-0.5">
+                <a href={`mailto:${institutional.email}`} class="font-medium text-ypni-navy underline underline-offset-4 hover:text-ypni-gold">
+                  {institutional.email}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt class="font-bold text-ypni-navy">{lang === 'id' ? 'WhatsApp Resmi' : 'Official WhatsApp'}</dt>
+              <dd class="mt-0.5">
+                <a
+                  href={`https://wa.me/${institutional.whatsappE164}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-medium text-ypni-navy underline underline-offset-4 hover:text-ypni-gold"
+                >
+                  {institutional.whatsappDisplay}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt class="font-bold text-ypni-navy">Instagram</dt>
+              <dd class="mt-0.5">
+                <a
+                  href={institutional.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-medium text-ypni-navy underline underline-offset-4 hover:text-ypni-gold"
+                >
+                  {institutional.instagramHandle}
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="rounded-2xl border border-[#EAD5B5] bg-ypni-gold-tint p-6">
+          <h3 class="mb-2 text-base font-bold text-ypni-gold">
+            {lang === 'id' ? 'Peringatan Keamanan Kanal' : 'Channel Security Notice'}
+          </h3>
+          <p class="text-sm leading-relaxed text-ypni-ink">
+            {lang === 'id'
+              ? `Seluruh komunikasi resmi dilakukan atas nama ${institutional.legalName}. YPNI tidak meminta transfer dana ke rekening pribadi mana pun dan saat ini belum mengaktifkan pengumpulan donasi daring.`
+              : `All official communication is conducted on behalf of ${institutional.legalName}. YPNI never requests fund transfers to private personal accounts and does not currently run online monetary fundraising.`}
+          </p>
+        </aside>
+      </div>
+
+      <div class="lg:col-span-7">
+        <InquiryForm lang={lang} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,57 @@
+{
+  "legalName": "YAYASAN PENDIDIKAN NUGRAHA INDONESIA",
+  "shortName": "YPNI",
+  "publicBrand": "Nugraha",
+  "siteUrl": "https://nugraha.or.id",
+  "address": "Kp. Cijeruk RT. 003 RW. 008, Ds. Bojongsari, Kec. Bojongsoang - Kabupaten Bandung, Jawa Barat",
+  "city": "Kabupaten Bandung",
+  "province": "Jawa Barat",
+  "country": "Indonesia",
+  "email": "info@nugraha.or.id",
+  "whatsappDisplay": "+62 813-2262-0467",
+  "whatsappE164": "6281322620467",
+  "instagramUrl": "https://www.instagram.com/yp.nugraha.id",
+  "instagramHandle": "@yp.nugraha.id",
+  "donationModuleActive": false,
+  "legalRoots": {
+    "akta": "Akta Pendirian Nomor 6, tanggal 29 September 2026",
+    "skAhu": "AHU-0020728.AH.01.04.Tahun 2026",
+    "skAhuDate": "02 Oktober 2026",
+    "nib": "1210260001298",
+    "kbli": "85102",
+    "npwpDate": "05 Oktober 2026"
+  },
+  "organs": {
+    "pembina": [
+      {
+        "name": "Uman Priatna, S.Pd.I.",
+        "roleId": "Ketua Pembina / Pembina Tunggal",
+        "roleEn": "Chair / Sole Pembina (Board of Trustees)"
+      }
+    ],
+    "pengurus": [
+      {
+        "name": "Indra Setia Nugraha",
+        "roleId": "Ketua Pengurus",
+        "roleEn": "Chair of Pengurus (Executive Board)"
+      },
+      {
+        "name": "Teli Mardiani, S.Pd.",
+        "roleId": "Sekretaris Pengurus",
+        "roleEn": "Secretary of Pengurus"
+      },
+      {
+        "name": "Efrin Sri Embar",
+        "roleId": "Bendahara Pengurus",
+        "roleEn": "Treasurer of Pengurus"
+      }
+    ],
+    "pengawas": [
+      {
+        "name": "Melanie Emma",
+        "roleId": "Ketua Pengawas",
+        "roleEn": "Chair of Pengawas (Supervisory Board)"
+      }
+    ]
+  }
+}

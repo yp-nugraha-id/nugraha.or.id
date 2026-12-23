@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import institutional from '../data/institutional.json';
+import { META_COPY } from '../data/copy';
+import type { Locale } from '../data/routes';
+
+export interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const meta = META_COPY[lang].terms;
+---
+
+<BaseLayout lang={lang} pageKey="terms" title={meta.title} description={meta.description}>
+  <section class="border-b border-ypni-silver-light bg-ypni-ivory py-12">
+    <div class="mx-auto max-w-[1160px] px-5">
+      <p class="mb-2 text-xs font-bold tracking-[0.14em] text-ypni-navy uppercase">
+        {institutional.legalName}
+      </p>
+      <h1 class="font-display text-3xl font-bold text-ypni-navy sm:text-4xl">
+        {lang === 'id' ? 'Ketentuan Penggunaan & Penafian Status' : 'Terms of Use & Status Disclaimer'}
+      </h1>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="mx-auto max-w-[820px] space-y-6 px-5 text-sm leading-relaxed text-ypni-ink sm:text-base">
+      {lang === 'id' ? (
+        <>
+          <h2 class="font-display text-xl font-semibold text-ypni-navy">1. Identitas Penerbit Resmi</h2>
+          <p>
+            Situs web <code>nugraha.or.id</code> dikelola secara resmi oleh <strong>{institutional.legalName}</strong> ({institutional.shortName}), yayasan pendidikan berbadan hukum di Republik Indonesia (Akta No. 6, 29 September 2026; SK Menteri Hukum RI No. {institutional.legalRoots.skAhu}).
+          </p>
+          <h2 class="font-display text-xl font-semibold text-ypni-navy">2. Penafian Status Satuan Pendidikan & Penggalangan Dana</h2>
+          <p>
+            Penyebutan nama <strong>TK NUGRAHA</strong> merupakan satuan pendidikan perintis yang sedang dalam tahap persiapan arsitektural dan pemenuhan perizinan, dan belum beroperasi saat ini. <strong>SD NUGRAHA</strong>, <strong>SMP NUGRAHA</strong>, <strong>SMA NUGRAHA</strong>, dan <strong>SMK NUGRAHA</strong> merupakan rencana pengembangan jangka panjang yang belum beroperasi. Selain itu, YPNI belum membuka pengumpulan uang atau barang (donasi publik) secara daring.
+          </p>
+          <h2 class="font-display text-xl font-semibold text-ypni-navy">3. Kekayaan Intelektual & Aset Visual</h2>
+          <p>
+            Seluruh logo, wordmark <strong>Nugraha</strong>, dan materi teks pada situs ini berada di bawah tata kelola {institutional.legalName} dan tidak boleh diubah, direproduksi secara komersial, atau disalahgunakan di luar ketentuan yang berlaku.
+          </p>
+        </>
+      ) : (
+        <>
+          <h2 class="font-display text-xl font-semibold text-ypni-navy">1. Official Legal Publisher</h2>
+          <p>
+            This website (<code>nugraha.or.id</code>) is officially published by <strong>{institutional.legalName}</strong> ({institutional.shortName}), a registered Indonesian educational foundation (Deed No. 6, 29 September 2026; Ministerial Decree No. {institutional.legalRoots.skAhu}).
+          </p>
+          <h2 class="font-display text-xl font-semibold text-ypni-navy">2. Education Unit & Fundraising Status Disclaimer</h2>
+          <p>
+            References to <strong>TK NUGRAHA</strong> describe a planned genesis early-childhood unit currently in architectural and licensing preparation and not yet operating as a school. <strong>SD NUGRAHA</strong>, <strong>SMP NUGRAHA</strong>, <strong>SMA NUGRAHA</strong>, and <strong>SMK NUGRAHA</strong> are long-term future development plans and are not currently operating. Furthermore, YPNI does not currently conduct online public monetary fundraising.
+          </p>
+          <h2 class="font-display text-xl font-semibold text-ypni-navy">3. Brand & Visual Assets</h2>
+          <p>
+            All official Nugraha logos, wordmarks, and institutional materials on this site are stewarded by {institutional.legalName} and may not be altered, distorted, or reproduced commercially without written authorization.
+          </p>
+        </>
+      )}
+    </div>
+  </section>
+</BaseLayout>

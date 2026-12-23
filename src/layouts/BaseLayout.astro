@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import institutional from '../data/institutional.json';
+import { getRoutePair, type Locale, type PageKey } from '../data/routes';
+
+export interface Props {
+  lang: Locale;
+  pageKey: PageKey;
+  title: string;
+  description: string;
+}
+
+const { lang, pageKey, title, description } = Astro.props;
+const mirror = getRoutePair(pageKey);
+const canonicalPath = lang === 'id' ? mirror.id : mirror.en;
+const canonicalUrl = new URL(canonicalPath, institutional.siteUrl).toString();
+const idUrl = new URL(mirror.id, institutional.siteUrl).toString();
+const enUrl = new URL(mirror.en, institutional.siteUrl).toString();
+
+// Schema.org EducationalOrganization strictly reflecting CURRENT YPNI legal facts (no operating school claims)
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: institutional.legalName,
+  alternateName: [institutional.shortName, institutional.publicBrand],
+  url: institutional.siteUrl,
+  logo: `${institutional.siteUrl}/assets/logos/5-ypni-favicon.png`,
+  email: institutional.email,
+  telephone: institutional.whatsappDisplay,
+  foundingDate: '2026-09-29',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: institutional.address,
+    addressLocality: institutional.city,
+    addressRegion: institutional.province,
+    addressCountry: 'ID',
+  },
+  sameAs: [institutional.instagramUrl],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="id" href={idUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={idUrl} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nugraha — Yayasan Pendidikan Nugraha Indonesia" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
+    <meta property="og:image" content={`${institutional.siteUrl}/assets/logos/5-ypni-favicon.png`} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+  </head>
+  <body class="flex min-h-screen flex-col bg-ypni-white text-ypni-ink antialiased">
+    <a href="#main-content" class="skip-link">
+      {lang === 'id' ? 'Langsung ke konten utama' : 'Skip to main content'}
+    </a>
+    <Header lang={lang} pageKey={pageKey} />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

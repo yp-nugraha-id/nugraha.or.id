@@ -1,0 +1,12 @@
+name = "ypni-inquiry-handler"
+main = "index.js"
+compatibility_date = "2026-10-01"
+
+# Do NOT commit secrets here. Before production deployment, set via CLI:
+#   wrangler secret put TURNSTILE_SECRET_KEY
+#   wrangler secret put RESEND_API_KEY
+#   wrangler secret put INQUIRY_FROM_EMAIL
+#   wrangler secret put INQUIRY_TO_EMAIL
+
+[vars]
+INQUIRY_TO_EMAIL = "info@nugraha.or.id"

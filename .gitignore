@@ -1,0 +1,14 @@
+# Build output & dependencies
+dist/
+.astro/
+node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log

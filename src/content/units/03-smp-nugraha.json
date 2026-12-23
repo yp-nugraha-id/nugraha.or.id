@@ -1,0 +1,19 @@
+{
+  "order": 3,
+  "unitName": "SMP NUGRAHA",
+  "stateClassification": "FUTURE",
+  "isOperational": false,
+  "evidenceRef": "YPNI-ARCH-001 v1.0 / YPNI-DEC-2026-001",
+  "id": {
+    "badgeLabel": "Rencana Masa Depan",
+    "subtitle": "Jenjang Sekolah Menengah Pertama",
+    "summary": "SMP NUGRAHA direncanakan untuk pengembangan di masa depan dan belum beroperasi saat ini.",
+    "readinessNote": "Merupakan bagian dari visi jalur belajar berkesinambungan jangka panjang YPNI dan belum membuka kegiatan belajar atau penerimaan siswa."
+  },
+  "en": {
+    "badgeLabel": "Future Plan",
+    "subtitle": "Planned Junior Secondary School Unit",
+    "summary": "SMP NUGRAHA is planned for future development and is not currently operating.",
+    "readinessNote": "Part of YPNI's long-term continuous pathway vision; no school operations or student enrollment are active."
+  }
+}

@@ -1,0 +1,67 @@
+# Decap CMS Configuration — YPNI Official Institutional Website
+# Governance Rule: Edits go through Git Pull Requests (editorial_workflow) and
+# must preserve Current / Transition / Future state classification and legal anchors.
+
+backend:
+  name: github
+  repo: yp-nugraha-id/nugraha.or.id
+  branch: main
+
+publish_mode: editorial_workflow
+locale: id
+site_url: https://nugraha.or.id
+logo_url: /assets/logos/2-ypni-wordmark-horizontal.png
+
+media_folder: "public/assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: "units"
+    label: "Peta Jalan Jenjang Pendidikan (State-Controlled)"
+    folder: "src/content/units"
+    create: false
+    delete: false
+    extension: "json"
+    format: "json"
+    fields:
+      - { label: "Order", name: "order", widget: "number" }
+      - { label: "Unit Name", name: "unitName", widget: "string" }
+      - label: "State Classification (MANDATORY)"
+        name: "stateClassification"
+        widget: "select"
+        options: ["TRANSITION", "FUTURE", "CURRENT"]
+      - { label: "Is Currently Operational?", name: "isOperational", widget: "boolean", default: false }
+      - { label: "Canonical Evidence Reference", name: "evidenceRef", widget: "string" }
+      - label: "Indonesian Copy"
+        name: "id"
+        widget: "object"
+        fields:
+          - { label: "Badge Label", name: "badgeLabel", widget: "string" }
+          - { label: "Subtitle", name: "subtitle", widget: "string" }
+          - { label: "Summary", name: "summary", widget: "text" }
+          - { label: "Licensing / Readiness Note", name: "readinessNote", widget: "text" }
+      - label: "English Copy (Semantic Equivalent)"
+        name: "en"
+        widget: "object"
+        fields:
+          - { label: "Badge Label", name: "badgeLabel", widget: "string" }
+          - { label: "Subtitle", name: "subtitle", widget: "string" }
+          - { label: "Summary", name: "summary", widget: "text" }
+          - { label: "Licensing / Readiness Note", name: "readinessNote", widget: "text" }
+
+  - name: "site_settings"
+    label: "Identitas Hukum & Kontak Resmi"
+    files:
+      - label: "Institutional Contact & Legal Settings"
+        name: "institutional"
+        file: "src/data/institutional.json"
+        fields:
+          - { label: "Authoritative Legal Name", name: "legalName", widget: "string" }
+          - { label: "Short Reference", name: "shortName", widget: "string" }
+          - { label: "Public Brand Name", name: "publicBrand", widget: "string" }
+          - { label: "Public Office Address", name: "address", widget: "text" }
+          - { label: "Public Email", name: "email", widget: "string" }
+          - { label: "Official WhatsApp (Display)", name: "whatsappDisplay", widget: "string" }
+          - { label: "Official WhatsApp (Digits)", name: "whatsappE164", widget: "string" }
+          - { label: "Official Instagram URL", name: "instagramUrl", widget: "string" }
+          - { label: "Public Fundraising Active (DONATION COMPLIANCE GATE)", name: "donationModuleActive", widget: "boolean", default: false }

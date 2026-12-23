@@ -1,0 +1,19 @@
+{
+  "order": 5,
+  "unitName": "SMK NUGRAHA",
+  "stateClassification": "FUTURE",
+  "isOperational": false,
+  "evidenceRef": "YPNI-ARCH-001 v1.0 §4 / YPNI-DEC-2026-001",
+  "id": {
+    "badgeLabel": "Rencana Masa Depan",
+    "subtitle": "Jenjang Sekolah Menengah Kejuruan",
+    "summary": "SMK NUGRAHA merupakan rencana pengembangan masa depan yang penerapannya tunduk pada verifikasi regulasi dan kesiapan institusional di masa mendatang; belum beroperasi saat ini.",
+    "readinessNote": "Rencana pengembangan jangka panjang yang memerlukan verifikasi hukum, regulasi kejuruan, serta kapasitas kelembagaan tersendiri sebelum dapat diwujudkan."
+  },
+  "en": {
+    "badgeLabel": "Future Plan",
+    "subtitle": "Planned Vocational Secondary School Unit",
+    "summary": "SMK NUGRAHA is a long-term future development plan subject to future regulatory and institutional verification; it is not currently operating.",
+    "readinessNote": "Long-term architectural plan subject to future legal, vocational regulatory, and institutional capacity verification."
+  }
+}

@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StateBadge from '../components/StateBadge.astro';
+import institutional from '../data/institutional.json';
+import { META_COPY } from '../data/copy';
+import { getRoutePath, type Locale } from '../data/routes';
+
+export interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const meta = META_COPY[lang].about;
+const heritageUrl = getRoutePath('heritage', lang);
+const governanceUrl = getRoutePath('governance', lang);
+---
+
+<BaseLayout lang={lang} pageKey="about" title={meta.title} description={meta.description}>
+  <section class="border-b border-ypni-silver-light bg-ypni-ivory py-14">
+    <div class="mx-auto max-w-[1160px] px-5">
+      <div class="mb-3">
+        <StateBadge state="CURRENT" label={lang === 'id' ? 'BADAN HUKUM BERDIRI 2026' : 'FOUNDED 2026 · LEGAL ENTITY'} />
+      </div>
+      <h1 class="mb-4 font-display text-3xl font-bold text-ypni-navy sm:text-5xl">
+        {lang === 'id'
+          ? 'Tentang Yayasan Pendidikan Nugraha Indonesia'
+          : 'About Yayasan Pendidikan Nugraha Indonesia'}
+      </h1>
+      <p class="max-w-[70ch] text-base leading-relaxed text-ypni-ink">
+        {lang === 'id'
+          ? 'Mengenal jati diri badan hukum YPNI, penggunaan identitas publik Nugraha, dan komitmen pelembagaan amanah pendidikan lintas generasi.'
+          : 'Understanding the legal identity of YPNI, the public educational identity Nugraha, and our commitment to institutionalizing intergenerational educational stewardship.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="mx-auto grid max-w-[1160px] gap-10 px-5 lg:grid-cols-12">
+      <div class="space-y-6 lg:col-span-8">
+        <div>
+          <h2 class="mb-3 font-display text-2xl font-semibold text-ypni-navy">
+            {lang === 'id' ? 'Identitas Hukum & Identitas Publik' : 'Legal Subject & Public Identity'}
+          </h2>
+          {lang === 'id' ? (
+            <div class="space-y-4 text-sm leading-relaxed text-ypni-ink sm:text-base">
+              <p>
+                <strong>{institutional.legalName}</strong> ({institutional.shortName}) adalah badan hukum yayasan pendidikan yang berdiri pada 29 September 2026 dan berkedudukan di Kabupaten Bandung, Jawa Barat. YPNI didirikan untuk mengemban amanah pendidikan lintas generasi agar setiap anak memiliki kesempatan yang adil untuk bertumbuh menjadi pembelajar mandiri sepanjang hayat melalui perjalanan belajar yang bermakna, personal, dan berkesinambungan.
+              </p>
+              <p>
+                Dalam komunikasi kepada peserta didik, orang tua, dan masyarakat luas, YPNI menggunakan <strong>Nugraha</strong> sebagai identitas pendidikan publik sesuai arsitektur merek yang berlaku, sementara seluruh tanggung jawab hukum, perizinan, tata kelola, dan kemitraan tetap berada pada badan hukum <strong>{institutional.legalName}</strong>.
+              </p>
+            </div>
+          ) : (
+            <div class="space-y-4 text-sm leading-relaxed text-ypni-ink sm:text-base">
+              <p>
+                <strong>{institutional.legalName}</strong> ({institutional.shortName}) is an Indonesian educational foundation established on 29 September 2026 and domiciled in Kabupaten Bandung, West Java. YPNI was founded to uphold intergenerational educational stewardship—oriented toward giving every child a fair opportunity to grow into a lifelong independent learner through a meaningful, context-attentive, and continuous learning journey.
+              </p>
+              <p>
+                In public engagement with learners, families, and communities, YPNI uses <strong>Nugraha</strong> as its public-facing educational identity, while all legal, licensing, governance, contractual, and stewardship accountability remains strictly with <strong>{institutional.legalName}</strong>.
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div class="rounded-2xl border border-ypni-silver-light bg-ypni-ivory p-7">
+          <h2 class="mb-3 font-display text-2xl font-semibold text-ypni-navy">
+            {lang === 'id' ? 'Arti Nama Nugraha & Amanah Pendiri' : 'The Meaning of Nugraha & Founder Stewardship'}
+          </h2>
+          {lang === 'id' ? (
+            <div class="space-y-3 text-sm leading-relaxed text-ypni-ink sm:text-base">
+              <p>
+                Nama <strong>Nugraha</strong> berasal dari nama pendiri yayasan, Indra Setia Nugraha, dan secara harfiah bermakna <em>anugerah</em> atau <em>karunia</em>. Ketika sebuah institusi pendidikan menyandang nama yang personal, ada keseriusan moral yang tidak dapat dipalsukan—karena nama tersebut menjadi pengingat atas amanah yang dipertaruhkan.
+              </p>
+              <p>
+                Meski demikian, YPNI dibangun di atas prinsip <strong>keberlanjutan lintas generasi</strong> (YPNI-ARCH-005): kepercayaan personal secara bertahap dilembagakan menjadi kepercayaan institusional melalui tujuan yang jelas, tata kelola yang sah, standar yang terdokumentasi, dan kepemimpinan yang dapat diteruskan melampaui satu individu atau satu generasi keluarga.
+              </p>
+            </div>
+          ) : (
+            <div class="space-y-3 text-sm leading-relaxed text-ypni-ink sm:text-base">
+              <p>
+                The name <strong>Nugraha</strong> is drawn from the name of the foundation's founder, Indra Setia Nugraha, and literally means <em>gift</em> or <em>blessing</em>. When an educational institution carries a personal name, it carries an unmistakable moral seriousness—serving as a daily reminder of the trust placed in its care.
+              </p>
+              <p>
+                At the same time, YPNI is governed by <strong>intergenerational continuity</strong> (YPNI-ARCH-005): personal trust is progressively institutionalized into durable institutional trust through clear purpose, lawful governance, documented standards, and leadership capable of continuing beyond any single founder or generation.
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div>
+          <h2 class="mb-3 font-display text-2xl font-semibold text-ypni-navy">
+            {lang === 'id' ? 'Kemandirian Hukum & Konteks Sejarah' : 'Legal Independence & Heritage Context'}
+          </h2>
+          <p class="text-sm leading-relaxed text-ypni-ink sm:text-base">
+            {lang === 'id' ? (
+              <>
+                YPNI berdiri sebagai badan hukum mandiri. Apabila suatu saat terjalin kerja sama layanan atau program dengan pihak eksternal yang relevan, setiap hubungan tersebut dinyatakan hanya sesuai bukti dan ruang lingkup hukum yang sah. Untuk membaca konteks sejarah pembelajaran dan memori komunitas dari <strong>BIMBEL ANUGRAH</strong> (sebagai identitas historis yang terpisah dari badan hukum YPNI), silakan kunjungi halaman{' '}
+                <a href={heritageUrl} class="font-semibold text-ypni-navy underline underline-offset-4 hover:text-ypni-gold">Jejak Sejarah</a>.
+              </>
+            ) : (
+              <>
+                YPNI operates as an independent legal entity. Any collaboration or service relationship with external organizations is disclosed strictly on the basis of verified legal and operational evidence. To read about the distinct historical memory and educational lessons from <strong>BIMBEL ANUGRAH</strong> (kept separate from YPNI's legal identity), please visit our{' '}
+                <a href={heritageUrl} class="font-semibold text-ypni-navy underline underline-offset-4 hover:text-ypni-gold">Heritage & Provenance</a> page.
+              </>
+            )}
+          </p>
+        </div>
+      </div>
+
+      <aside class="space-y-5 lg:col-span-4">
+        <div class="rounded-2xl border border-ypni-silver-light bg-white p-6 shadow-xs">
+          <img
+            src="/assets/logos/3-ypni-institution-vertical.png"
+            alt="Logo Nugraha — Yayasan Pendidikan Nugraha Indonesia"
+            class="mx-auto mb-5 w-48 h-auto"
+          />
+          <p class="text-xs leading-relaxed text-ypni-slate">
+            {lang === 'id'
+              ? 'Penanda visual institusional resmi YPNI (OYA05-06-05) di atas latar terang tervalidasi.'
+              : 'Official institutional vertical lockup (OYA05-06-05) presented on a validated light substrate.'}
+          </p>
+          <a
+            href={governanceUrl}
+            class="mt-4 inline-flex w-full items-center justify-center rounded-lg border border-ypni-navy px-4 py-2.5 text-sm font-semibold text-ypni-navy transition hover:bg-ypni-ivory"
+          >
+            {lang === 'id' ? 'Lihat Dokumen Tata Kelola' : 'View Governance Standing'}
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

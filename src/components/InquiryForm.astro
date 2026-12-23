@@ -1,0 +1,214 @@
+---
+import type { Locale } from '../data/routes';
+import institutional from '../data/institutional.json';
+
+export interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+const privacyHref = lang === 'id' ? '/kebijakan-privasi' : '/en/privacy-policy';
+---
+
+<div class="rounded-2xl border border-ypni-silver-light bg-ypni-ivory p-6 sm:p-8">
+  <h3 class="mb-2 text-xl font-semibold text-ypni-navy">
+    {lang === 'id' ? 'Formulir Penjajakan Kemitraan (Non-Transaksional)' : 'Partnership Inquiry Form (Non-Transactional)'}
+  </h3>
+  <p class="mb-5 text-sm text-ypni-slate">
+    {lang === 'id'
+      ? `Ditujukan resmi kepada Pengurus ${institutional.legalName}. Tidak memproses transaksi pembayaran atau donasi uang.`
+      : `Addressed formally to the Pengurus of ${institutional.legalName}. Does not process financial transactions or monetary donations.`}
+  </p>
+
+  <form id="ypni-inquiry-form" class="grid gap-4" data-lang={lang} novalidate>
+    <div>
+      <label for="inq-name" class="mb-1.5 block text-xs font-bold tracking-wide text-ypni-navy uppercase">
+        {lang === 'id' ? 'Nama Lengkap *' : 'Full Name *'}
+      </label>
+      <input
+        id="inq-name"
+        name="name"
+        type="text"
+        required
+        minlength="2"
+        maxlength="120"
+        autocomplete="name"
+        placeholder={lang === 'id' ? 'Nama lengkap Anda' : 'Your full name'}
+        class="w-full rounded-lg border border-ypni-silver-mid bg-white px-3.5 py-2.5 text-sm text-ypni-ink"
+      />
+    </div>
+
+    <div>
+      <label for="inq-org" class="mb-1.5 block text-xs font-bold tracking-wide text-ypni-navy uppercase">
+        {lang === 'id' ? 'Instansi / Organisasi (Opsional)' : 'Organization (Optional)'}
+      </label>
+      <input
+        id="inq-org"
+        name="organization"
+        type="text"
+        maxlength="140"
+        autocomplete="organization"
+        placeholder={lang === 'id' ? 'Perusahaan / Lembaga / Komunitas' : 'Company / Institution / Community'}
+        class="w-full rounded-lg border border-ypni-silver-mid bg-white px-3.5 py-2.5 text-sm text-ypni-ink"
+      />
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="inq-email" class="mb-1.5 block text-xs font-bold tracking-wide text-ypni-navy uppercase">
+          Email *
+        </label>
+        <input
+          id="inq-email"
+          name="email"
+          type="email"
+          required
+          maxlength="160"
+          autocomplete="email"
+          placeholder="nama@instansi.id"
+          class="w-full rounded-lg border border-ypni-silver-mid bg-white px-3.5 py-2.5 text-sm text-ypni-ink"
+        />
+      </div>
+      <div>
+        <label for="inq-phone" class="mb-1.5 block text-xs font-bold tracking-wide text-ypni-navy uppercase">
+          {lang === 'id' ? 'WhatsApp / Telepon (Opsional)' : 'WhatsApp / Phone (Optional)'}
+        </label>
+        <input
+          id="inq-phone"
+          name="phone"
+          type="tel"
+          maxlength="30"
+          autocomplete="tel"
+          placeholder="+62 8xx-xxxx-xxxx"
+          class="w-full rounded-lg border border-ypni-silver-mid bg-white px-3.5 py-2.5 text-sm text-ypni-ink"
+        />
+      </div>
+    </div>
+
+    <div>
+      <label for="inq-type" class="mb-1.5 block text-xs font-bold tracking-wide text-ypni-navy uppercase">
+        {lang === 'id' ? 'Jenis Penjajakan *' : 'Inquiry Category *'}
+      </label>
+      <select
+        id="inq-type"
+        name="category"
+        required
+        class="w-full rounded-lg border border-ypni-silver-mid bg-white px-3.5 py-2.5 text-sm text-ypni-ink"
+      >
+        <option value="csr-inkind">
+          {lang === 'id' ? 'CSR / Hibah Sarana Pendidikan (In-Kind)' : 'CSR / Educational Equipment Grant (In-Kind)'}
+        </option>
+        <option value="program-collaboration">
+          {lang === 'id' ? 'Kolaborasi Program & Keahlian' : 'Program & Expertise Collaboration'}
+        </option>
+        <option value="future-philanthropy-updates">
+          {lang === 'id' ? 'Kabar Pembukaan Program Filantropi Masa Mendatang' : 'Updates on Future Philanthropy Programs'}
+        </option>
+        <option value="general">
+          {lang === 'id' ? 'Pertanyaan Kelembagaan Lainnya' : 'Other Institutional Inquiry'}
+        </option>
+      </select>
+    </div>
+
+    <div>
+      <label for="inq-message" class="mb-1.5 block text-xs font-bold tracking-wide text-ypni-navy uppercase">
+        {lang === 'id' ? 'Ringkasan Penjajakan *' : 'Inquiry Summary *'}
+      </label>
+      <textarea
+        id="inq-message"
+        name="message"
+        rows="4"
+        required
+        minlength="10"
+        maxlength="2000"
+        placeholder={lang === 'id'
+          ? 'Jelaskan secara singkat maksud dukungan sarana, kolaborasi, atau pertanyaan Anda...'
+          : 'Briefly describe your proposed in-kind support, collaboration, or inquiry...'}
+        class="w-full rounded-lg border border-ypni-silver-mid bg-white px-3.5 py-2.5 text-sm text-ypni-ink"
+      ></textarea>
+    </div>
+
+    <div class="flex items-start gap-3">
+      <input
+        id="inq-consent"
+        name="pdpConsent"
+        type="checkbox"
+        required
+        class="mt-1 h-4 w-4 rounded border-ypni-silver-mid text-ypni-navy"
+      />
+      <label for="inq-consent" class="text-xs leading-relaxed text-ypni-ink">
+        {lang === 'id' ? (
+          <>
+            Saya menyetujui pemrosesan data kontak ini oleh <strong>{institutional.legalName}</strong> semata untuk menanggapi penjajakan resmi sesuai{' '}
+            <a href={privacyHref} class="font-semibold text-ypni-navy underline">Kebijakan Privasi (UU PDP No. 27/2022)</a>.
+          </>
+        ) : (
+          <>
+            I consent to <strong>{institutional.legalName}</strong> processing this contact information solely to respond to my inquiry in accordance with the{' '}
+            <a href={privacyHref} class="font-semibold text-ypni-navy underline">Privacy Policy (Indonesian PDP Law No. 27/2022)</a>.
+          </>
+        )}
+      </label>
+    </div>
+
+    {turnstileSiteKey && (
+      <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light"></div>
+    )}
+
+    <button
+      type="submit"
+      class="inline-flex items-center justify-center rounded-lg bg-ypni-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-ypni-navy-deep"
+    >
+      {lang === 'id' ? 'Kirim Penjajakan Resmi' : 'Submit Official Inquiry'}
+    </button>
+
+    <div id="inq-feedback" role="status" aria-live="polite" class="hidden rounded-lg border p-3 text-sm font-medium"></div>
+  </form>
+</div>
+
+{turnstileSiteKey && (
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+)}
+
+<script>
+  const form = document.getElementById('ypni-inquiry-form') as HTMLFormElement | null;
+  const feedback = document.getElementById('inq-feedback');
+
+  if (form && feedback) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const lang = form.dataset.lang === 'en' ? 'en' : 'id';
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      feedback.className = 'rounded-lg border border-ypni-silver-mid bg-white p-3 text-sm font-medium text-ypni-navy';
+      feedback.textContent = lang === 'id' ? 'Mengirim penjajakan...' : 'Submitting inquiry...';
+
+      try {
+        const res = await fetch('/api/inquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        if (!res.ok) throw new Error('Endpoint unavailable');
+        feedback.className = 'rounded-lg border border-[#A7F3D0] bg-[#ECFDF5] p-3 text-sm font-semibold text-[#0B6E54]';
+        feedback.textContent =
+          lang === 'id'
+            ? 'Terima kasih. Penjajakan Anda telah diterima oleh Pengurus YAYASAN PENDIDIKAN NUGRAHA INDONESIA.'
+            : 'Thank you. Your inquiry has been received by the Pengurus of YAYASAN PENDIDIKAN NUGRAHA INDONESIA.';
+        form.reset();
+      } catch {
+        feedback.className = 'rounded-lg border border-[#EAD5B5] bg-[#FDF7ED] p-3 text-sm text-[#854F0B]';
+        feedback.innerHTML =
+          lang === 'id'
+            ? 'Endpoint pengiriman daring belum aktif di lingkungan pratinjau lokal. Silakan kirim penjajakan resmi Anda langsung ke <a href="mailto:info@nugraha.or.id" class="font-bold underline">info@nugraha.or.id</a>.'
+            : 'The online submission endpoint is not active in local preview. Please send your official inquiry directly to <a href="mailto:info@nugraha.or.id" class="font-bold underline">info@nugraha.or.id</a>.';
+      }
+    });
+  }
+</script>

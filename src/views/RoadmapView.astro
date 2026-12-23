@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StateBadge from '../components/StateBadge.astro';
+import { META_COPY } from '../data/copy';
+import type { Locale } from '../data/routes';
+
+export interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const meta = META_COPY[lang].roadmap;
+const rawUnits = await getCollection('units');
+const units = rawUnits.sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout lang={lang} pageKey="roadmap" title={meta.title} description={meta.description}>
+  <section class="border-b border-ypni-silver-light bg-ypni-ivory py-14">
+    <div class="mx-auto max-w-[1160px] px-5">
+      <p class="mb-2 text-xs font-bold tracking-[0.14em] text-ypni-navy uppercase">
+        YPNI-DEC-2026-001 · YPNI-DEC-2026-004 · YPNI-ARCH-008
+      </p>
+      <h1 class="mb-4 font-display text-3xl font-bold text-ypni-navy sm:text-5xl">
+        {lang === 'id'
+          ? 'Peta Jalan Pendidikan: Satu Nama, Satu Perjalanan'
+          : 'Education Roadmap: One Name, One Journey'}
+      </h1>
+      <p class="max-w-[72ch] text-base leading-relaxed text-ypni-ink">
+        {lang === 'id'
+          ? 'YPNI merancang peta jalan pendidikan formal berkesinambungan dari jenjang PAUD/TK hingga SMA/SMK di bawah satu standar nilai dan tata kelola. Sesuai prinsip transparansi, halaman ini membedakan secara tegas status setiap jenjang saat ini.'
+          : 'YPNI is architecting a continuous formal education pathway from early childhood (TK) through senior secondary (SMA/SMK) under one shared standard of values and governance. In strict fidelity to transparency, this page clearly states the current legal and operational status of every unit.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="mx-auto max-w-[1160px] px-5">
+      <div class="grid gap-6">
+        {units.map((entry) => {
+          const item = entry.data;
+          const loc = lang === 'id' ? item.id : item.en;
+          const isTransition = item.stateClassification === 'TRANSITION';
+          return (
+            <article
+              class={`rounded-2xl border p-6 sm:p-8 ${
+                isTransition
+                  ? 'border-[#EAD5B5] bg-ypni-ivory'
+                  : 'border-ypni-silver-light bg-white'
+              }`}
+            >
+              <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+                <StateBadge state={item.stateClassification} label={loc.badgeLabel} />
+                <span class="text-xs font-medium text-ypni-slate">{item.evidenceRef}</span>
+              </div>
+              <h2 class="mb-1 font-display text-2xl font-bold text-ypni-navy">{item.unitName}</h2>
+              <p class="mb-3 text-sm font-semibold text-ypni-gold">{loc.subtitle}</p>
+              <p class="mb-2 text-sm leading-relaxed font-semibold text-ypni-ink sm:text-base">{loc.summary}</p>
+              <p class="text-sm leading-relaxed text-ypni-slate">{loc.readinessNote}</p>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

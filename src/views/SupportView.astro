@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import institutional from '../data/institutional.json';
+import { META_COPY } from '../data/copy';
+import type { Locale } from '../data/routes';
+
+export interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const meta = META_COPY[lang].support;
+---
+
+<BaseLayout lang={lang} pageKey="support" title={meta.title} description={meta.description}>
+  <section class="border-b border-ypni-silver-light bg-ypni-ivory py-14">
+    <div class="mx-auto max-w-[1160px] px-5">
+      <p class="mb-2 text-xs font-bold tracking-[0.14em] text-ypni-navy uppercase">
+        {institutional.legalName} · DONATION COMPLIANCE GATE
+      </p>
+      <h1 class="mb-4 font-display text-3xl font-bold text-ypni-navy sm:text-5xl">
+        {lang === 'id' ? 'Kemitraan CSR & Dukungan Kelembagaan' : 'CSR Partnerships & Institutional Support'}
+      </h1>
+      <p class="max-w-[72ch] text-base leading-relaxed text-ypni-ink">
+        {lang === 'id'
+          ? 'Jalur resmi penjajakan kolaborasi program pendidikan, hibah sarana pembelajaran (CSR/in-kind), serta pendaftaran kabar pembukaan program dukungan di masa mendatang.'
+          : 'Official non-transactional channel for exploratory educational collaborations, in-kind CSR equipment support, and future philanthropy updates.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="mx-auto max-w-[1160px] px-5">
+      <!-- Donation Compliance Gate Banner -->
+      <div
+        class="mb-10 rounded-2xl border border-[#EAD5B5] border-l-4 border-l-ypni-gold bg-ypni-gold-tint p-6"
+        role="region"
+        aria-label={lang === 'id' ? 'Pemberitahuan Kepatuhan Penggalangan Dana' : 'Fundraising Compliance Notice'}
+      >
+        <h2 class="mb-2 font-sans text-lg font-bold text-ypni-gold">
+          {lang === 'id' ? 'Pemberitahuan Kepatuhan Penggalangan Dana' : 'Fundraising Compliance Notice'}
+        </h2>
+        <p class="text-sm leading-relaxed text-ypni-ink">
+          {lang === 'id' ? (
+            <>
+              Untuk menjaga kepatuhan terhadap ketentuan Pengumpulan Uang atau Barang (UU No. 9 Tahun 1961 & Permensos No. 8 Tahun 2021) serta penyelesaian tata kelola keuangan internal (Phase 09), <strong>YPNI saat ini belum membuka pengumpulan donasi uang secara publik, belum menyediakan QRIS maupun payment gateway, dan tidak mempublikasikan rekening penggalangan dana.</strong> Halaman ini ditujukan khusus untuk penjajakan kemitraan kelembagaan dan hibah sarana (CSR) melalui prosedur resmi yayasan.
+            </>
+          ) : (
+            <>
+              In compliance with Indonesian public fundraising regulations (Law No. 9/1961 & MoSA Reg. No. 8/2021) and pending completion of YPNI's internal financial governance framework (Phase 09), <strong>YPNI does not currently solicit public monetary donations online and publishes no QRIS, payment gateway, or public fundraising bank account.</strong> This page facilitates formal institutional partnerships and CSR/in-kind support inquiries reviewed by the Pengurus.
+            </>
+          )}
+        </p>
+      </div>
+
+      <div class="grid gap-8 lg:grid-cols-12">
+        <div class="space-y-5 lg:col-span-5">
+          <article class="rounded-2xl border border-ypni-silver-light bg-white p-6">
+            <span class="mb-1.5 block font-display text-xs font-bold text-ypni-gold">01</span>
+            <h3 class="mb-2 text-base font-semibold text-ypni-navy">
+              {lang === 'id' ? 'Hibah Sarana Pendidikan (CSR / In-Kind)' : 'Educational Equipment Grants (CSR / In-Kind)'}
+            </h3>
+            <p class="text-sm leading-relaxed text-ypni-ink">
+              {lang === 'id'
+                ? `Dukungan perangkat belajar, buku, atau fasilitas pendukung yang dicatat melalui Berita Acara Serah Terima resmi kepada ${institutional.legalName}.`
+                : `Support in learning equipment, books, or facilities documented through formal handover minutes (Berita Acara) to ${institutional.legalName}.`}
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-ypni-silver-light bg-white p-6">
+            <span class="mb-1.5 block font-display text-xs font-bold text-ypni-gold">02</span>
+            <h3 class="mb-2 text-base font-semibold text-ypni-navy">
+              {lang === 'id' ? 'Kolaborasi Program & Keahlian' : 'Program & Expertise Collaboration'}
+            </h3>
+            <p class="text-sm leading-relaxed text-ypni-ink">
+              {lang === 'id'
+                ? 'Penjajakan kerja sama literasi, pengembangan kapasitas pendidik, atau dukungan komunitas berbasis perjanjian tertulis yang ditinjau Pengurus.'
+                : 'Exploratory collaboration in literacy, educator capacity building, or community initiatives governed by written agreements reviewed by the Pengurus.'}
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-ypni-silver-light bg-white p-6">
+            <span class="mb-1.5 block font-display text-xs font-bold text-ypni-gold">03</span>
+            <h3 class="mb-2 text-base font-semibold text-ypni-navy">
+              {lang === 'id' ? 'Kabar Pembukaan Program Filantropi' : 'Updates on Future Philanthropy Programs'}
+            </h3>
+            <p class="text-sm leading-relaxed text-ypni-ink">
+              {lang === 'id'
+                ? 'Pendaftaran minat bagi calon pendukung individu atau lembaga yang ingin menerima pemberitahuan resmi ketika perizinan PUB dan kanal dukungan resmi telah aktif.'
+                : 'Register interest to receive official notification once public fundraising permits (Izin PUB) and internal treasury governance controls are active.'}
+            </p>
+          </article>
+        </div>
+
+        <div class="lg:col-span-7">
+          <InquiryForm lang={lang} />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

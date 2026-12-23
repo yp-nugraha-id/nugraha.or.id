@@ -1,0 +1,24 @@
+{
+  "name": "nugraha.or.id",
+  "version": "1.0.0",
+  "description": "Official institutional website of Yayasan Pendidikan Nugraha Indonesia (YPNI)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && node scripts/compliance-check.mjs"
+  },
+  "keywords": ["ypni", "nugraha", "education", "yayasan"],
+  "author": "Yayasan Pendidikan Nugraha Indonesia",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.1",
+    "tailwindcss": "^4.3.5"
+  }
+}
