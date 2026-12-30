@@ -25,7 +25,7 @@ const navSecondary = ROUTES.filter((r) => ['support', 'contact', 'privacy', 'ter
             class="w-full max-w-[380px] h-auto"
           />
         </div>
-        <p class="mb-3 text-sm leading-relaxed">
+        <p class="mb-3 text-sm leading-relaxed" align="justify">
           {lang === 'id' ? (
             <>
               <strong>{institutional.legalName}</strong> ({institutional.shortName}) merupakan badan hukum yayasan pendidikan yang berdiri pada 2026 di Kabupaten Bandung. <strong>NUGRAHA</strong> adalah identitas publik layanan pendidikan yang dinaungi yayasan.
@@ -36,7 +36,7 @@ const navSecondary = ROUTES.filter((r) => ['support', 'contact', 'privacy', 'ter
             </>
           )}
         </p>
-        <p class="text-xs leading-relaxed text-ypni-slate">
+        <p class="text-xs leading-relaxed text-ypni-slate" align="justify">
           {institutional.legalRoots.akta} · SK Menteri Hukum RI No. {institutional.legalRoots.skAhu} ({institutional.legalRoots.skAhuDate}) · NIB {institutional.legalRoots.nib}
         </p>
       </div>
@@ -113,7 +113,7 @@ const navSecondary = ROUTES.filter((r) => ['support', 'contact', 'privacy', 'ter
     </div>
 
     <div class="border-t border-ypni-silver-mid pt-5 text-xs leading-relaxed text-ypni-slate">
-      <p class="mb-2">
+      <p class="mb-2" align="justify">
         {lang === 'id' ? (
           <>
             <strong>Catatan Transparansi & Kepatuhan:</strong> Saat ini YPNI belum membuka pengumpulan uang atau barang (donasi publik) secara daring. Satuan pendidikan formal NUGRAHA berada dalam tahap persiapan (TK NUGRAHA) dan rencana pengembangan masa depan (SD, SMP, SMA, SMK NUGRAHA), serta belum beroperasi saat ini.
@@ -124,7 +124,7 @@ const navSecondary = ROUTES.filter((r) => ['support', 'contact', 'privacy', 'ter
           </>
         )}
       </p>
-      <p>&copy; 2026 {institutional.legalName}.</p>
+      <p align="center"><strong>&copy; 2026 {institutional.legalName}.</strong></p>
     </div>
   </div>
 </footer>
