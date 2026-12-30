@@ -30,10 +30,10 @@ const roadmapUrl = getRoutePath('roadmap', lang);
             ? 'Mengemban Amanah Pendidikan Lintas Generasi'
             : 'Upholding Intergenerational Educational Stewardship'}
         </h1>
-        <p class="max-w-[65ch] text-base leading-relaxed text-ypni-ink sm:text-[17px]">
+        <p class="max-w-[65ch] text-base leading-relaxed text-ypni-ink sm:text-[17px]" align="justify">
           {lang === 'id' ? (
             <>
-              <p align="justify">YPNI adalah institusi pendidikan yang mengemban amanah pendidikan lintas generasi, dengan orientasi pada pertumbuhan manusia, kesempatan yang adil, dan pembelajaran yang bermakna. Melalui identitas publik <strong>Nugraha</strong>, kami mempersiapkan perjalanan belajar yang personal dan berkesinambungan dari usia dini hingga jenjang menengah.</p>
+              YPNI adalah institusi pendidikan yang mengemban amanah pendidikan lintas generasi, dengan orientasi pada pertumbuhan manusia, kesempatan yang adil, dan pembelajaran yang bermakna. Melalui identitas publik <strong>Nugraha</strong>, kami mempersiapkan perjalanan belajar yang personal dan berkesinambungan dari usia dini hingga jenjang menengah.
             </>
           ) : (
             <>
@@ -100,34 +100,34 @@ const roadmapUrl = getRoutePath('roadmap', lang);
   <!-- Purpose Strip (Dark Navy Text-Only — Strictly NO Colorway B Logo on dark bg) -->
   <section class="bg-ypni-navy-deep py-16 text-white">
     <div class="mx-auto max-w-[1160px] px-5">
-      <p class="mb-3 text-xs font-bold tracking-[0.14em] text-ypni-silver-mid uppercase">
+      <p class="mb-3 text-xs font-bold tracking-[0.14em] text-ypni-silver-mid uppercase" align="center">
         {lang === 'id' ? 'TUJUAN INSTITUSIONAL' : 'INSTITUTIONAL PURPOSE'}
       </p>
-      <blockquote class="max-w-[58ch] font-display text-2xl leading-[1.38] font-medium text-white sm:text-[32px]">
+      <blockquote class="max-w-[58ch] font-display text-2xl leading-[1.38] font-medium text-white sm:text-[32px]" align="center">
         {lang === 'id'
           ? '“YPNI ada untuk mengemban amanah pendidikan lintas generasi agar setiap anak memiliki kesempatan yang adil untuk bertumbuh menjadi pembelajar mandiri sepanjang hayat melalui perjalanan belajar yang bermakna, personal, dan berkesinambungan.”'
           : '“YPNI exists to uphold intergenerational educational stewardship so that every child has a fair opportunity to grow into a lifelong independent learner through a meaningful, context-attentive, and continuous learning journey.”'}
       </blockquote>
       <p class="mt-4 max-w-[70ch] text-sm leading-relaxed text-ypni-silver-light">
-        {lang === 'id'
+        <p align="center">{lang === 'id'
           ? 'Orientasi etis ini bukan jaminan penerimaan universal atau hasil individu tertentu, dan dijalankan sesuai mutu, keselamatan, kepatuhan hukum, serta kapasitas institusi.'
-          : 'This ethical orientation is not a promise of universal admission or guaranteed individual outcomes, and is pursued within boundaries of quality, safety, legal compliance, and institutional capacity.'}
+          : 'This ethical orientation is not a promise of universal admission or guaranteed individual outcomes, and is pursued within boundaries of quality, safety, legal compliance, and institutional capacity.'}</p>
       </p>
     </div>
   </section>
 
   <!-- Five Core Values -->
   <section class="py-16">
-    <div class="mx-auto max-w-[1160px] px-5">
-      <p class="mb-2 text-xs font-bold tracking-[0.14em] text-ypni-navy uppercase">
+    <div class="mx-auto max-w-[1160px] px-5" >
+      <p class="mb-2 text-xs font-bold tracking-[0.14em] text-ypni-navy uppercase" align="center">
         {lang === 'id' ? 'PRINSIP PENGAMBILAN KEPUTUSAN' : 'GUIDING DECISION PRINCIPLES'}
       </p>
-      <h2 class="mb-8 font-display text-3xl font-semibold text-ypni-navy sm:text-4xl">
+      <h2 class="mb-8 font-display text-3xl font-semibold text-ypni-navy sm:text-4xl" align="center">
         {lang === 'id' ? 'Lima Nilai Inti Penuntun' : 'Five Core Guiding Values'}
       </h2>
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
         {values.map((v) => (
-          <article class="rounded-2xl border border-ypni-silver-light bg-white p-6 shadow-xs">
+          <article class="rounded-2xl border border-ypni-silver-light bg-white p-6 shadow-xs" align="center">
             <span class="mb-2 block font-display text-xs font-bold text-ypni-gold">{v.num}</span>
             <h3 class="mb-2 text-base font-semibold text-ypni-navy">{v.title}</h3>
             <p class="text-sm leading-relaxed text-ypni-ink">{v.desc}</p>
@@ -196,7 +196,7 @@ const roadmapUrl = getRoutePath('roadmap', lang);
           <h2 class="mb-2 font-display text-2xl font-semibold text-ypni-navy">
             {lang === 'id' ? 'Transparansi Sejak Hari Pertama' : 'Transparency from Day One'}
           </h2>
-          <p class="text-sm leading-relaxed text-ypni-ink">
+          <p class="text-sm leading-relaxed text-ypni-ink" align="justify">
             {lang === 'id'
               ? 'Kami membangun kepercayaan bukan dari klaim berlebih, melainkan melalui pemisahan tiga organ tata kelola (Pembina, Pengurus, Pengawas), pemisahan aset yang tertib, serta akuntabilitas kepada mitra dan masyarakat.'
               : 'We build trust not through inflated claims, but through three-organ governance (Pembina, Pengurus, Pengawas), disciplined asset separation, and verifiable accountability to partners and the public.'}
