@@ -6,6 +6,8 @@ backend:
   name: github
   repo: yp-nugraha-id/nugraha.or.id
   branch: main
+  base_url: https://nugraha.or.id
+  auth_endpoint: /api/auth
 
 publish_mode: editorial_workflow
 locale: id
